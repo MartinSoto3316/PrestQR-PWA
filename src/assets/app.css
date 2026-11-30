@@ -1036,3 +1036,75 @@ a.notificacion{
         max-width: 560px;
     }
 }
+
+/* ---------- Escanear (cámara, préstamo y devolución) ---------- */
+.camara{
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1;
+    margin: 8px auto 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #0b1427;
+}
+.camara video{
+    object-fit: cover;
+}
+.camara-cargando{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 14px;
+}
+.codigo-manual input{
+    flex: 1;
+    min-width: 0;
+}
+.codigo-manual .boton{
+    min-height: 44px;
+}
+.titulo-formulario{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 0 0;
+    font-size: 17px;
+}
+.resultados-alumnos{
+    margin-top: 2px;
+}
+button.fila{
+    width: 100%;
+    min-height: 44px;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+button.fila:disabled{
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+.enlace{
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 4px;
+    color: var(--acento);
+    font-weight: 600;
+}
+.escanear-otro{
+    margin-top: 20px;
+}
+@media (min-width: 768px){
+    .camara{
+        margin-left: 0;
+    }
+    .escanear-otro,
+    .pantalla > .equipo-resumen{
+        max-width: 560px;
+    }
+}

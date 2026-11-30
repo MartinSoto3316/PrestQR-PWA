@@ -79,6 +79,8 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 | Alumnos | `GET /api/alumnos`, `GET/PUT /api/alumnos/{id}`, `POST /api/alumnos`, `PATCH /api/alumnos/{id}/activo`, `PATCH /api/alumnos/{id}/password`, `GET /api/alumnos/{id}/prestamos` |
 | Préstamos | `GET /api/prestamos?estado=activo\|completado&vencidos=true`, `GET /api/prestamos/{id}` |
 | Perfil (alumno) | `GET /api/auth/me` |
+| Notificaciones (alumno) | `GET /api/notificaciones`, `PATCH /api/notificaciones/leidas`, `GET /api/notificaciones/clave-publica`, `POST` y `DELETE /api/notificaciones/suscripcion` |
+| Recordatorios (cron diario) | `POST /api/recordatorios` con el encabezado `X-Clave-Cron` |
 
 ## 7. Restricciones
 
@@ -129,6 +131,8 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 | D-A8 | El QR contiene solo el código del equipo. | Los datos se mantienen actualizados en la API. |
 | D-A9 | API en ASP.NET Core (.NET 10) + Dapper + funciones SQL transaccionales. | Operación atómica que resiste peticiones simultáneas desde dos celulares. |
 | D-A10 | Zona horaria de negocio: `America/Hermosillo`. | Las fechas límite son locales; la BD trabaja en UTC. |
+| D-A11 (antes D-P5) | Recordatorios diarios con **cron-job.org** llamando a `POST /api/recordatorios` (clave en `X-Clave-Cron`), dos veces cada mañana. | Gratis y sin depender de CircleCI; la segunda llamada cubre el arranque lento de Render. El índice único `uq_notificacion_aviso_unico` evita avisos repetidos. |
+| D-A12 | Web Push con claves VAPID (`Lib.Net.Http.WebPush` en la API). Cada aviso se guarda en `notificaciones` aunque el push no llegue. | Funciona en Android y en iPhone instalado (iOS 16.4+) sin servicios de terceros; el historial alimenta la pestaña "Notificaciones". |
 
 ### Pendientes
 
@@ -138,7 +142,6 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 | D-P2 | Hosting de la PWA (HTTPS) | Render Static Site, Netlify, Vercel | Render Static Site | **Incremento 1** (para probar en celular) |
 | D-P3 | Generación del QR imprimible | QRCoder en la API, librería en la app | Por definir | Incremento 2 |
 | D-P4 | Endpoint "Mis préstamos" del alumno | `GET /api/me/prestamos`, otro | `GET /api/me/prestamos` | Incremento 3 |
-| D-P5 | Disparador de recordatorios diarios | cron-job.org, pipeline programado de CircleCI | Por definir | Incremento 4 |
 | D-P6 | Alta de alumnos | Solo el administrador, autorregistro | Solo el administrador | Confirmar con el docente |
 
 ## 10. Estado actual (22/11/2026)
@@ -156,4 +159,4 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 | App: préstamos (activos, vencidos, historial y detalle) | ✅ Implementado (Rodrigo) |
 | App: perfil del alumno (datos y cerrar sesión) | ✅ Implementado (Rodrigo) |
 | App: "Mis préstamos" del alumno | ⏳ Incremento 3 |
-| Notificaciones push y recordatorios | ⏳ Incremento 4 |
+| Notificaciones push y recordatorios (API + app) | ✅ Implementado; falta configurar claves en Render, ejecutar `notificaciones.sql` y crear el cron |

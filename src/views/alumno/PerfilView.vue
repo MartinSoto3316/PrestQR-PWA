@@ -7,6 +7,7 @@ import { useToast } from '@/composables/useToast'
 import { formatearFechaHora } from '@/utils/fechas'
 import { iniciales } from '@/utils/texto'
 import AppIcono from '@/components/AppIcono.vue'
+import ControlNotificaciones from '@/components/ControlNotificaciones.vue'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -50,6 +51,9 @@ async function salir() {
       <div class="dato"><span>Correo</span><strong class="texto-cortado">{{ usuario?.email }}</strong></div>
       <div class="dato"><span>Sesión válida hasta</span><strong>{{ formatearFechaHora(auth.expiraEn) }}</strong></div>
     </div>
+
+    <div class="titulo-seccion"><h2>Avisos en este celular</h2></div>
+    <ControlNotificaciones />
 
     <p class="aviso">
       ¿Algún dato es incorrecto u olvidaste tu contraseña? Acude con el encargado del laboratorio para que lo corrija.

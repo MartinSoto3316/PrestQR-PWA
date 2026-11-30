@@ -999,3 +999,40 @@ a.boton-secundario{
         max-width: 760px;
     }
 }
+
+/* ---------- Notificaciones push ---------- */
+.ayuda-push{
+    margin: 6px 4px 0;
+    font-size: 13px;
+}
+.aviso-push{
+    margin-bottom: 16px;
+}
+/* Los avisos se leen mejor en una sola columna, también en tablet y computadora */
+.lista.lista-una-columna{
+    display: flex;
+    max-width: 760px;
+}
+a.notificacion{
+    color: var(--texto);
+}
+.notificacion .fila-texto span{
+    white-space: normal;
+}
+.dato-interruptor{
+    min-height: 52px;
+}
+/* Texto solo para lectores de pantalla */
+.visualmente-oculto{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+@media (min-width: 768px){
+    .control-notificaciones{
+        max-width: 560px;
+    }
+}

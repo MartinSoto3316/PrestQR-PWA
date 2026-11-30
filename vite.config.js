@@ -44,7 +44,10 @@ export default defineConfig(({ mode }) => {
           background_color: '#ffffff',
           theme_color: '#1647a3',
           icons: [
-            { src: 'qr-code.png', sizes: '512x512', type: 'image/png' },
+            { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+            // Maskable: Android lo recorta (círculo, gota...); el logo va más chico para no cortarse.
+            { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           ],
         },
       }),

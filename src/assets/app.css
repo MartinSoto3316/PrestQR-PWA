@@ -926,6 +926,24 @@ a.boton-secundario{
 .dato strong .etiqueta{
     margin-left: 6px;
 }
+/* Observaciones: el texto largo baja debajo de la etiqueta */
+.dato-largo{
+    flex-direction: column;
+    gap: 4px;
+}
+.dato-largo strong{
+    text-align: left;
+    font-weight: 500;
+    white-space: pre-line;
+}
+.situacion{
+    margin: -6px 0 16px;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+.contador{
+    margin: 0 0 10px;
+}
 /* Campo de contraseña con el botón "Ver" al lado */
 .campo-con-boton{
     display: flex;
@@ -949,6 +967,13 @@ a.boton-secundario{
 .acciones-formulario .boton{
     margin-top: 0;
 }
+.boton-transparente{
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
 /* Áreas táctiles de al menos 44 × 44 px */
 .filtro,
 .boton-icono,
@@ -959,6 +984,9 @@ a.boton-secundario{
     justify-content: center;
 }
 @media (min-width: 768px){
+    .dato-largo{
+        grid-column: 1 / -1;
+    }
     .bloque-password,
     .boton-suelto{
         max-width: 560px;
@@ -966,7 +994,8 @@ a.boton-secundario{
 }
 @media (min-width: 1024px){
     .bloque-password,
-    .boton-suelto{
+    .boton-suelto,
+    .situacion{
         max-width: 760px;
     }
 }

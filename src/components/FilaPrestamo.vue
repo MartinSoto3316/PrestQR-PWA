@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 import { formatearFecha } from '@/utils/fechas'
 
 // sinAlumno: en el historial de un alumno no hace falta repetir su nombre en cada fila.
@@ -9,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="fila">
+  <RouterLink :to="{ name: 'prestamo-detalle', params: { id: prestamo.id } }" class="fila">
     <div class="fila-texto">
       <strong>{{ sinAlumno ? prestamo.equipoNombre : prestamo.alumnoNombre }}</strong>
       <span>
@@ -23,5 +24,5 @@ defineProps({
     </div>
     <span v-if="prestamo.vencido" class="etiqueta vencido">Vencido</span>
     <span v-else class="etiqueta" :class="prestamo.estado">{{ prestamo.estado === 'activo' ? 'Activo' : 'Devuelto' }}</span>
-  </div>
+  </RouterLink>
 </template>

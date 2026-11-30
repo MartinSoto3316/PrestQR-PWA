@@ -76,6 +76,9 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 | Escanear | `GET /api/equipos/qr/{codigoQr}` → `{ equipo, prestamoActivo, accionPermitida }` |
 | Préstamo | `GET /api/alumnos?buscar=`, `POST /api/prestamos` |
 | Devolución | `POST /api/prestamos/{id}/devolucion` |
+| Alumnos | `GET /api/alumnos`, `GET/PUT /api/alumnos/{id}`, `POST /api/alumnos`, `PATCH /api/alumnos/{id}/activo`, `PATCH /api/alumnos/{id}/password`, `GET /api/alumnos/{id}/prestamos` |
+| Préstamos | `GET /api/prestamos?estado=activo\|completado&vencidos=true`, `GET /api/prestamos/{id}` |
+| Perfil (alumno) | `GET /api/auth/me` |
 
 ## 7. Restricciones
 
@@ -148,6 +151,9 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 | App: lista y detalle de equipos (solo lectura) | ✅ Implementado |
 | App: escanear, préstamo y devolución | 🔶 **Incremento 1, en curso** |
 | App: íconos completos para instalar en Android e iPhone | 🔶 Incremento 1 |
-| App: gestión de equipos y alumnos, lista de préstamos | ⏳ Incremento 2 |
-| App: vistas del alumno | ⏳ Incremento 3 |
+| App: gestión de equipos | ⏳ Incremento 2 |
+| App: alumnos (alta, consulta, edición, activar/desactivar, restablecer contraseña, historial) | ✅ Implementado (Rodrigo) |
+| App: préstamos (activos, vencidos, historial y detalle) | ✅ Implementado (Rodrigo) |
+| App: perfil del alumno (datos y cerrar sesión) | ✅ Implementado (Rodrigo) |
+| App: "Mis préstamos" del alumno | ⏳ Incremento 3 |
 | Notificaciones push y recordatorios | ⏳ Incremento 4 |

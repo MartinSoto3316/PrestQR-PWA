@@ -1,0 +1,62 @@
+<script setup>
+import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { api } from '@/services/api'
+import { useAuthStore } from '@/stores/auth'
+import { useToast } from '@/composables/useToast'
+import { formatearFechaHora } from '@/utils/fechas'
+import { iniciales } from '@/utils/texto'
+import AppIcono from '@/components/AppIcono.vue'
+
+const auth = useAuthStore()
+const router = useRouter()
+const { mostrarToast } = useToast()
+
+// Se muestra al instante lo guardado en la sesión y se actualiza con GET /auth/me
+// (si el administrador cambió el nombre o el correo, aquí se ve el dato nuevo).
+const usuario = ref(auth.usuario)
+const saliendo = ref(false)
+
+onMounted(async () => {
+  try {
+    usuario.value = await api('/auth/me')
+  } catch (e) {
+    // Sin conexión se queda con los datos de la sesión. Un 401 (cuenta desactivada) ya cierra la sesión en api.js.
+    if (e.status !== 0) mostrarToast(e.message, true)
+  }
+})
+
+async function salir() {
+  if (!window.confirm('¿Cerrar sesión en este dispositivo?')) return
+  saliendo.value = true
+  await auth.cerrarSesion()
+  router.replace({ name: 'login' })
+}
+</script>
+
+<template>
+  <section class="pantalla">
+    <header class="barra">
+      <h1><AppIcono nombre="usuario" /> Perfil</h1>
+    </header>
+
+    <div class="perfil">
+      <span class="avatar avatar-grande" aria-hidden="true">{{ iniciales(usuario?.nombre) }}</span>
+      <strong>{{ usuario?.nombre }}</strong>
+      <span class="texto-suave">Alumno</span>
+    </div>
+
+    <div class="datos">
+      <div class="dato"><span>Correo</span><strong class="texto-cortado">{{ usuario?.email }}</strong></div>
+      <div class="dato"><span>Sesión válida hasta</span><strong>{{ formatearFechaHora(auth.expiraEn) }}</strong></div>
+    </div>
+
+    <p class="aviso">
+      ¿Algún dato es incorrecto u olvidaste tu contraseña? Acude con el encargado del laboratorio para que lo corrija.
+    </p>
+
+    <button type="button" class="boton boton-peligro boton-con-icono" :disabled="saliendo" @click="salir">
+      <AppIcono nombre="salir" /> {{ saliendo ? 'Cerrando sesión…' : 'Cerrar sesión' }}
+    </button>
+  </section>
+</template>

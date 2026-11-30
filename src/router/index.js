@@ -16,7 +16,8 @@ const routes = [
   { path: '/equipos/nuevo', name: 'equipo-nuevo', component: () => import('@/views/admin/EquipoFormularioView.vue'), meta: { rol: 'admin', tab: 'equipos' } },
   { path: '/equipos/:id/editar', name: 'equipo-editar', component: () => import('@/views/admin/EquipoFormularioView.vue'), props: true, meta: { rol: 'admin', tab: 'equipos' } },
   { path: '/equipos/:id', name: 'equipo-detalle', component: () => import('@/views/admin/EquipoDetalleView.vue'), props: true, meta: { rol: 'admin', tab: 'equipos' } },
-  { path: '/prestamos', name: 'prestamos', component: Pendiente, meta: { rol: 'admin', tab: 'prestamos', titulo: 'Préstamos', icono: 'lista' } },
+  { path: '/prestamos', name: 'prestamos', component: () => import('@/views/admin/PrestamosView.vue'), meta: { rol: 'admin', tab: 'prestamos' } },
+  { path: '/prestamos/:id', name: 'prestamo-detalle', component: () => import('@/views/admin/PrestamoDetalleView.vue'), props: true, meta: { rol: 'admin', tab: 'prestamos' } },
   { path: '/alumnos', name: 'alumnos', component: () => import('@/views/admin/AlumnosView.vue'), meta: { rol: 'admin', tab: 'alumnos' } },
   { path: '/alumnos/nuevo', name: 'alumno-nuevo', component: () => import('@/views/admin/AlumnoFormularioView.vue'), meta: { rol: 'admin', tab: 'alumnos' } },
   { path: '/alumnos/:id/editar', name: 'alumno-editar', component: () => import('@/views/admin/AlumnoFormularioView.vue'), props: true, meta: { rol: 'admin', tab: 'alumnos' } },
@@ -25,7 +26,7 @@ const routes = [
   // ---------- Alumno ----------
   { path: '/mis-prestamos', name: 'mis-prestamos', component: Pendiente, meta: { rol: 'alumno', tab: 'mis-prestamos', titulo: 'Mis préstamos', icono: 'lista' } },
   { path: '/notificaciones', name: 'notificaciones', component: Pendiente, meta: { rol: 'alumno', tab: 'notificaciones', titulo: 'Notificaciones', icono: 'campana' } },
-  { path: '/perfil', name: 'perfil', component: Pendiente, meta: { rol: 'alumno', tab: 'perfil', titulo: 'Perfil', icono: 'usuario' } },
+  { path: '/perfil', name: 'perfil', component: () => import('@/views/alumno/PerfilView.vue'), meta: { rol: 'alumno', tab: 'perfil' } },
 
   { path: '/:ruta(.*)*', redirect: '/' },
 ]

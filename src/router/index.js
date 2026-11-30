@@ -11,7 +11,7 @@ const routes = [
 
   // ---------- Administrador ----------
   { path: '/dashboard', name: 'dashboard', component: Pendiente, meta: { rol: 'admin', tab: 'dashboard', titulo: 'Dashboard', icono: 'dashboard' } },
-  { path: '/escanear', name: 'escanear', component: Pendiente, meta: { rol: 'admin', tab: 'escanear', titulo: 'Escanear equipo', icono: 'qr' } },
+  { path: '/escanear', name: 'escanear', component: () => import('@/views/admin/EscanearView.vue'), meta: { rol: 'admin', tab: 'escanear' } },
   { path: '/equipos', name: 'equipos', component: () => import('@/views/admin/EquiposView.vue'), meta: { rol: 'admin', tab: 'equipos' } },
   { path: '/equipos/nuevo', name: 'equipo-nuevo', component: () => import('@/views/admin/EquipoFormularioView.vue'), meta: { rol: 'admin', tab: 'equipos' } },
   { path: '/equipos/:id/editar', name: 'equipo-editar', component: () => import('@/views/admin/EquipoFormularioView.vue'), props: true, meta: { rol: 'admin', tab: 'equipos' } },

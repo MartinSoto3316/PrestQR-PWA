@@ -20,7 +20,7 @@ En el laboratorio, el préstamo de equipo escolar (laptops, cámaras, kits Ardui
 | Usuario | Dónde y cómo usa la app |
 |---|---|
 | **Administrador** | De pie en el mostrador del laboratorio, con el celular en una mano y el equipo en la otra. Necesita escanear y confirmar en pocos toques. |
-| **Alumno** | En cualquier lugar, desde su propio celular (Android o iPhone), con datos móviles o Wi-Fi escolar. Consulta fechas y recibe recordatorios. |
+| **Alumno** | En cualquier lugar, desde su propio celular (Android o iPhone), con datos móviles o Wi-Fi escolar. Consulta  y recibe recordatorios. |
 
 ## 3. Plataforma objetivo
 
@@ -37,7 +37,7 @@ En el laboratorio, el préstamo de equipo escolar (laptops, cámaras, kits Ardui
 | Rol | Puede hacer en la app |
 |---|---|
 | **Administrador** | Escanear, registrar préstamos y devoluciones, gestionar equipos y alumnos, generar QR, consultar activos, vencidos e historial. |
-| **Alumno** | Consultar sus préstamos, fechas límite e historial; recibir notificaciones. No puede registrar préstamos ni devoluciones. |
+| **Alumno** | Consultar sus préstamos,  límite e historial; recibir notificaciones. No puede registrar préstamos ni devoluciones. |
 
 ## 5. Reglas de negocio
 
@@ -125,7 +125,7 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 | D-A7 | Las reglas viven en la API; la app solo muestra `accionPermitida`. | Nadie puede saltarse las reglas manipulando la app. |
 | D-A8 | El QR contiene solo el código del equipo. | Los datos se mantienen actualizados en la API. |
 | D-A9 | API en ASP.NET Core (.NET 10) + Dapper + funciones SQL transaccionales. | Operación atómica que resiste peticiones simultáneas desde dos celulares. |
-| D-A10 | Zona horaria de negocio: `America/Hermosillo`. | Las fechas límite son locales; la BD trabaja en UTC. |
+| D-A10 | Zona horaria de negocio: `America/Hermosillo`. | Las  límite son locales; la BD trabaja en UTC. |
 
 ### Pendientes
 

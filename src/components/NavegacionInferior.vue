@@ -1,11 +1,13 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useNotificaciones } from '@/composables/useNotificaciones'
 import AppIcono from './AppIcono.vue'
 
 const auth = useAuthStore()
 const route = useRoute()
+const { noLeidas, cargar } = useNotificaciones()
 
 const pestanasAdmin = [
   { ruta: 'dashboard', icono: 'dashboard', texto: 'Inicio' },
@@ -22,6 +24,19 @@ const pestanasAlumno = [
 ]
 
 const pestanas = computed(() => (auth.esAdmin ? pestanasAdmin : pestanasAlumno))
+
+// Globo con las notificaciones no leídas del alumno. Se actualiza al abrir la app
+// y cuando llega un push con la app abierta (el service worker avisa con postMessage).
+function alRecibirMensaje(evento) {
+  if (evento.data?.tipo === 'notificacion') cargar()
+}
+
+onMounted(() => {
+  if (auth.esAdmin) return
+  cargar()
+  navigator.serviceWorker?.addEventListener('message', alRecibirMensaje)
+})
+onUnmounted(() => navigator.serviceWorker?.removeEventListener('message', alRecibirMensaje))
 </script>
 
 <template>
@@ -37,7 +52,11 @@ const pestanas = computed(() => (auth.esAdmin ? pestanasAdmin : pestanasAlumno))
       :to="{ name: p.ruta }"
       :class="{ activo: route.meta.tab === p.ruta }"
     >
-      <AppIcono :nombre="p.icono" />
+      <span v-if="p.ruta === 'notificaciones'" class="icono-con-globo">
+        <AppIcono :nombre="p.icono" />
+        <span v-if="noLeidas > 0" class="globo" :aria-label="`${noLeidas} sin leer`">{{ noLeidas > 9 ? '9+' : noLeidas }}</span>
+      </span>
+      <AppIcono v-else :nombre="p.icono" />
       <span>{{ p.texto }}</span>
     </RouterLink>
   </nav>

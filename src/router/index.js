@@ -17,7 +17,10 @@ const routes = [
   { path: '/equipos/:id/editar', name: 'equipo-editar', component: () => import('@/views/admin/EquipoFormularioView.vue'), props: true, meta: { rol: 'admin', tab: 'equipos' } },
   { path: '/equipos/:id', name: 'equipo-detalle', component: () => import('@/views/admin/EquipoDetalleView.vue'), props: true, meta: { rol: 'admin', tab: 'equipos' } },
   { path: '/prestamos', name: 'prestamos', component: Pendiente, meta: { rol: 'admin', tab: 'prestamos', titulo: 'Préstamos', icono: 'lista' } },
-  { path: '/alumnos', name: 'alumnos', component: Pendiente, meta: { rol: 'admin', tab: 'alumnos', titulo: 'Alumnos', icono: 'alumnos' } },
+  { path: '/alumnos', name: 'alumnos', component: () => import('@/views/admin/AlumnosView.vue'), meta: { rol: 'admin', tab: 'alumnos' } },
+  { path: '/alumnos/nuevo', name: 'alumno-nuevo', component: () => import('@/views/admin/AlumnoFormularioView.vue'), meta: { rol: 'admin', tab: 'alumnos' } },
+  { path: '/alumnos/:id/editar', name: 'alumno-editar', component: () => import('@/views/admin/AlumnoFormularioView.vue'), props: true, meta: { rol: 'admin', tab: 'alumnos' } },
+  { path: '/alumnos/:id', name: 'alumno-detalle', component: () => import('@/views/admin/AlumnoDetalleView.vue'), props: true, meta: { rol: 'admin', tab: 'alumnos' } },
 
   // ---------- Alumno ----------
   { path: '/mis-prestamos', name: 'mis-prestamos', component: Pendiente, meta: { rol: 'alumno', tab: 'mis-prestamos', titulo: 'Mis préstamos', icono: 'lista' } },

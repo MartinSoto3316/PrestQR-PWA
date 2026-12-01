@@ -39,7 +39,7 @@ watch(() => props.id, async (id) => {
     cargando.value = false
   }
 }, { immediate: true })
-
+}
 async function guardar() {
   enviando.value = true
   const datos = { nombre: nombre.value.trim(), modelo: modelo.value.trim() || null }

@@ -19,8 +19,7 @@ const routes = [
 
   // ---------- Alumno ----------
   { path: '/mis-prestamos', name: 'mis-prestamos', component: () => import('@/views/alumno/MisPrestamosView.vue'), meta: { rol: 'alumno', tab: 'mis-prestamos', titulo: 'Mis préstamos', icono: 'lista' } },
-  { path: '/notificaciones', name: 'notificaciones', component: Pendiente, meta: { rol: 'alumno', tab: 'notificaciones', titulo: 'Notificaciones', icono: 'campana' } },
-  { path: '/perfil', name: 'perfil', component: Pendiente, meta: { rol: 'alumno', tab: 'perfil', titulo: 'Perfil', icono: 'usuario' } },
+  { path: '/perfil', name: 'perfil', component: () => import('@/views/perfilView.vue'), meta: { rol: 'alumno', tab: 'perfil', titulo: 'Perfil', icono: 'usuario' } },
 
   { path: '/:ruta(.*)*', redirect: '/' },
 ]

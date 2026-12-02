@@ -20,13 +20,13 @@ const pestanasAdmin = [
 const pestanasAlumno = [
   { ruta: 'mis-prestamos', icono: 'lista', texto: 'Mis préstamos' },
   { ruta: 'notificaciones', icono: 'campana', texto: 'Notificaciones' },
+  { ruta: 'ayuda', icono: 'ayuda', texto: 'Ayuda' }, 
   { ruta: 'perfil', icono: 'usuario', texto: 'Perfil' },
 ]
 
 const pestanas = computed(() => (auth.esAdmin ? pestanasAdmin : pestanasAlumno))
 
-// Globo con las notificaciones no leídas del alumno. Se actualiza al abrir la app
-// y cuando llega un push con la app abierta (el service worker avisa con postMessage).
+// Globo con las notificaciones no leídas del alumno...
 function alRecibirMensaje(evento) {
   if (evento.data?.tipo === 'notificacion') cargar()
 }
@@ -52,11 +52,21 @@ onUnmounted(() => navigator.serviceWorker?.removeEventListener('message', alReci
       :to="{ name: p.ruta }"
       :class="{ activo: route.meta.tab === p.ruta }"
     >
+      <!-- Sticker para NOTIFICACIONES -->
       <span v-if="p.ruta === 'notificaciones'" class="icono-con-globo">
         <AppIcono :nombre="p.icono" />
         <span v-if="noLeidas > 0" class="globo" :aria-label="`${noLeidas} sin leer`">{{ noLeidas > 9 ? '9+' : noLeidas }}</span>
       </span>
+      
+      <!-- Sticker para AYUDA -->
+      <span v-else-if="p.ruta === 'ayuda'" class="icono-con-globo">
+        <AppIcono :nombre="p.icono" />
+        <span class="globo globo-ayuda" aria-label="Soporte">?</span>
+      </span>
+      
+      <!-- Para las demás pestañas -->
       <AppIcono v-else :nombre="p.icono" />
+      
       <span>{{ p.texto }}</span>
     </RouterLink>
   </nav>

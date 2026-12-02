@@ -1,0 +1,55 @@
+version: 2.1
+
+jobs:
+  # 1) Integración continua: instala dependencias y compila la PWA
+  build:
+    docker:
+      # Node LTS (24): cumple con "engines" de package.json
+      - image: cimg/node:lts
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - npm-v1-{{ checksum "package-lock.json" }}
+            - npm-v1-
+      - run:
+          name: Instalar dependencias
+          command: npm ci
+      - save_cache:
+          key: npm-v1-{{ checksum "package-lock.json" }}
+          paths:
+            - ~/.npm
+      - run:
+          name: Compilar la PWA
+          command: npm run build
+      - run:
+          name: Verificar archivos de la PWA
+          # Sin manifest, service worker o íconos la app deja de ser instalable
+          command: |
+            for archivo in index.html manifest.webmanifest sw.js icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png; do
+              test -f "dist/$archivo" || { echo "Falta dist/$archivo"; exit 1; }
+            done
+            echo "La PWA tiene manifest, service worker e íconos"
+      - store_artifacts:
+          path: dist
+          destination: dist
+
+  # 2) Despliegue continuo: le pide a Render que publique la nueva versión
+  deploy:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - run:
+          name: Desplegar en Render
+          command: curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
+
+workflows:
+  build-and-deploy:
+    jobs:
+      - build
+      - deploy:
+          requires:
+            - build
+          filters:
+            branches:
+              only: main

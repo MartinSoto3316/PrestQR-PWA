@@ -20,7 +20,7 @@ En el laboratorio, el préstamo de equipo escolar (laptops, cámaras, kits Ardui
 | Usuario | Dónde y cómo usa la app |
 |---|---|
 | **Administrador** | De pie en el mostrador del laboratorio, con el celular en una mano y el equipo en la otra. Necesita escanear y confirmar en pocos toques. |
-| **Alumno** | En cualquier lugar, desde su propio celular (Android o iPhone), con datos móviles o Wi-Fi escolar. Consulta  y recibe recordatorios. |
+| **Alumno** | En cualquier lugar, desde su propio celular (Android o iPhone), con datos móviles o Wi-Fi escolar. Consulta fechas y recibe recordatorios. |
 
 ## 3. Plataforma objetivo
 
@@ -37,7 +37,7 @@ En el laboratorio, el préstamo de equipo escolar (laptops, cámaras, kits Ardui
 | Rol | Puede hacer en la app |
 |---|---|
 | **Administrador** | Escanear, registrar préstamos y devoluciones, gestionar equipos y alumnos, generar QR, consultar activos, vencidos e historial. |
-| **Alumno** | Consultar sus préstamos,  límite e historial; recibir notificaciones. No puede registrar préstamos ni devoluciones. |
+| **Alumno** | Consultar sus préstamos, fechas límite e historial; recibir notificaciones. No puede registrar préstamos ni devoluciones. |
 
 ## 5. Reglas de negocio
 
@@ -130,13 +130,9 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 | D-A7 | Las reglas viven en la API; la app solo muestra `accionPermitida`. | Nadie puede saltarse las reglas manipulando la app. |
 | D-A8 | El QR contiene solo el código del equipo. | Los datos se mantienen actualizados en la API. |
 | D-A9 | API en ASP.NET Core (.NET 10) + Dapper + funciones SQL transaccionales. | Operación atómica que resiste peticiones simultáneas desde dos celulares. |
-<<<<<<< HEAD
-| D-A10 | Zona horaria de negocio: `America/Hermosillo`. | Las  límite son locales; la BD trabaja en UTC. |
-=======
 | D-A10 | Zona horaria de negocio: `America/Hermosillo`. | Las fechas límite son locales; la BD trabaja en UTC. |
 | D-A11 (antes D-P5) | Recordatorios diarios con **cron-job.org** llamando a `POST /api/recordatorios` (clave en `X-Clave-Cron`), dos veces cada mañana. | Gratis y sin depender de CircleCI; la segunda llamada cubre el arranque lento de Render. El índice único `uq_notificacion_aviso_unico` evita avisos repetidos. |
 | D-A12 | Web Push con claves VAPID (`Lib.Net.Http.WebPush` en la API). Cada aviso se guarda en `notificaciones` aunque el push no llegue. | Funciona en Android y en iPhone instalado (iOS 16.4+) sin servicios de terceros; el historial alimenta la pestaña "Notificaciones". |
->>>>>>> develop
 
 ### Pendientes
 

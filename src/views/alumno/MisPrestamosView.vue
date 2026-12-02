@@ -10,7 +10,7 @@ import AppIcono from '@/components/AppIcono.vue'
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
-const toast = useToast()
+const { mostrarToast } = useToast()
 
 const cargando = ref(true)
 const error = ref('')
@@ -39,7 +39,7 @@ async function cargarPrestamos() {
     historial.value = Array.isArray(c) ? c : []
   } catch (e) {
     error.value = e?.message || 'No se pudo conectar con el servidor.'
-    toast.error('Error al cargar tus préstamos')
+    mostrarToast('Error al cargar tus préstamos', true)
   } finally {
     cargando.value = false
   }
@@ -56,7 +56,7 @@ const aFecha = (valor) => {
 }
 const DIA_MS = 86400000
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`
-const nombreEquipo = (p) => p.equipo?.nombre ?? `Equipo #${p.equipoId}`
+const nombreEquipo = (p) => p.equipoNombre || `Equipo #${p.equipoId}`
 
 const detalle = (p) => {
   const hoy = aFecha(new Date())
@@ -108,7 +108,7 @@ const activosFiltrados = computed(() => {
     const t = busqueda.value.toLowerCase()
     lista = lista.filter(p => 
       nombreEquipo(p).toLowerCase().includes(t) || 
-      (p.equipo?.codigo && p.equipo.codigo.toLowerCase().includes(t))
+      (p.equipoCodigoQr && p.equipoCodigoQr.toLowerCase().includes(t))
     )
   }
   return lista
@@ -120,7 +120,7 @@ const historialFiltrado = computed(() => {
     const t = busqueda.value.toLowerCase()
     lista = lista.filter(h => 
       nombreEquipo(h).toLowerCase().includes(t) || 
-      (h.equipo?.codigo && h.equipo.codigo.toLowerCase().includes(t))
+      (h.equipoCodigoQr && h.equipoCodigoQr.toLowerCase().includes(t))
     )
   }
   return lista
@@ -203,7 +203,7 @@ onMounted(cargarPrestamos)
           <div class="mp-cabecera">
             <div class="mp-titulo-grupo">
               <span class="mp-equipo">{{ nombreEquipo(p) }}</span>
-              <span v-if="p.equipo?.codigo" class="mp-codigo">{{ p.equipo.codigo }}</span>
+              <span v-if="p.equipoCodigoQr" class="mp-codigo">{{ p.equipoCodigoQr }}</span>
             </div>
             <svg class="mp-flecha" :class="{ 'rotada': estaExpandido(p.id) }" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
@@ -226,7 +226,7 @@ onMounted(cargarPrestamos)
               </div>
               <div class="mp-detalle-fila">
                 <span class="mp-etiqueta">Fecha límite:</span>
-                <span class="mp-valor">{{ formatearFecha(p.fechaLimite) }} (18:00 hrs)</span>
+                <span class="mp-valor">{{ formatearFecha(p.fechaLimite) }}</span>
               </div>
               <div v-if="p.observaciones" class="mp-detalle-fila">
                 <span class="mp-etiqueta">Observaciones:</span>
@@ -256,7 +256,7 @@ onMounted(cargarPrestamos)
         <div class="mp-fila-texto">
           <div class="mp-fila-titulo-grupo">
             <span class="mp-fila-titulo">{{ nombreEquipo(h) }}</span>
-            <span v-if="h.equipo?.codigo" class="mp-codigo">{{ h.equipo.codigo }}</span>
+            <span v-if="h.equipoCodigoQr" class="mp-codigo">{{ h.equipoCodigoQr }}</span>
           </div>
           <span class="mp-fila-detalle">
             Devuelto el {{ formatearFecha(h.fechaDevolucion) }}

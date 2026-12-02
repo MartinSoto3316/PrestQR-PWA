@@ -9,7 +9,7 @@ import AppIcono from '@/components/AppIcono.vue'
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
-const toast = useToast()
+const { mostrarToast } = useToast()
 
 /* ---------- Configuración de la vista (no son datos) ---------- */
 const MESES_EN_GRAFICA = 6
@@ -35,11 +35,12 @@ const primero = (obj, ...claves) => {
 }
 
 const normalizar = (d) => ({
-  equiposDisponibles: Number(primero(d, 'equiposDisponibles', 'disponibles') ?? 0),
-  equiposPrestados: Number(primero(d, 'equiposPrestados', 'prestados') ?? 0),
-  prestamosActivos: Number(primero(d, 'prestamosActivos', 'activos') ?? 0),
-  prestamosVencidos: Number(primero(d, 'prestamosVencidos', 'vencidos') ?? 0),
-  prestamosMes: Number(primero(d, 'prestamosMes', 'prestamosEsteMes') ?? 0),
+  // La API (EstadisticasResponse) agrupa los totales: { equipos: {...}, prestamos: {...} }
+  equiposDisponibles: Number(d?.equipos?.disponibles ?? 0),
+  equiposPrestados: Number(d?.equipos?.prestados ?? 0),
+  prestamosActivos: Number(d?.prestamos?.activos ?? 0),
+  prestamosVencidos: Number(d?.prestamos?.vencidos ?? 0),
+  prestamosMes: Number(d?.prestamos?.esteMes ?? 0),
   topEquipos: (primero(d, 'topEquipos', 'equiposMasPrestados') ?? []).map((e) => ({
     nombre: primero(e, 'nombre', 'equipo') ?? 'Sin nombre',
     veces: Number(primero(e, 'veces', 'cantidad', 'total') ?? 0)
@@ -57,7 +58,7 @@ const cargarEstadisticas = async () => {
     datos.value = normalizar((await api('/estadisticas')) ?? {})
   } catch (e) {
     error.value = e?.message || 'No se pudo conectar con el servidor.'
-    toast.error('Error al cargar el dashboard')
+    mostrarToast('Error al cargar el dashboard', true)
   } finally {
     cargando.value = false
   }

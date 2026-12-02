@@ -22,16 +22,29 @@ registerRoute(
   new NetworkFirst({ cacheName: 'api', networkTimeoutSeconds: 5 }),
 )
 
-// Notificaciones push. La API todavía no las envía; se espera un JSON como:
+// Notificaciones push. La API (NotificacionService) envía un JSON como:
 // { "titulo": "Préstamo registrado", "cuerpo": "...", "url": "/#/mis-prestamos" }
 self.addEventListener('push', (event) => {
-  const datos = event.data?.json() ?? {}
+  let datos = {}
+  try {
+    datos = event.data?.json() ?? {}
+  } catch {
+    datos = { cuerpo: event.data?.text() ?? '' }
+  }
+
   event.waitUntil(
-    self.registration.showNotification(datos.titulo ?? 'PrestQR', {
-      body: datos.cuerpo ?? '',
-      icon: '/qr-code.png',
-      data: { url: datos.url ?? '/' },
-    }),
+    Promise.all([
+      self.registration.showNotification(datos.titulo ?? 'PrestQR', {
+        body: datos.cuerpo ?? '',
+        icon: '/qr-code.png',
+        badge: '/qr-code.png',
+        lang: 'es',
+        data: { url: datos.url ?? '/' },
+      }),
+      // Si la app está abierta, actualiza el globo de notificaciones sin recargar.
+      self.clients.matchAll({ type: 'window' }).then((ventanas) =>
+        ventanas.forEach((v) => v.postMessage({ tipo: 'notificacion' }))),
+    ]),
   )
 })
 

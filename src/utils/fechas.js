@@ -1,3 +1,4 @@
+// src/utils/fechas.js
 // Utilidades de fechas. La zona horaria del negocio es America/Hermosillo (D-A10).
 const ZONA = 'America/Hermosillo'
 

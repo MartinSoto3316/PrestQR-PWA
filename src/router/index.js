@@ -1,8 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
-// meta.rol: quién puede entrar ('admin' o 'alumno'). meta.tab: pestaña marcada en la barra inferior.
-// Las pantallas con PendienteView todavía no se migran desde la versión sin framework.
 const Pendiente = () => import('@/views/PendienteView.vue')
 
 const routes = [
@@ -10,8 +8,8 @@ const routes = [
   { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { publica: true } },
 
   // ---------- Administrador ----------
-  { path: '/dashboard', name: 'dashboard', component: Pendiente, meta: { rol: 'admin', tab: 'dashboard', titulo: 'Dashboard', icono: 'dashboard' } },
-  { path: '/escanear', name: 'escanear', component: () => import('@/views/admin/EscanearView.vue'), meta: { rol: 'admin', tab: 'escanear' } },
+  { path: '/dashboard', name: 'dashboard', component: () => import('@/views/admin/DashboardView.vue'), meta: { rol: 'admin', tab: 'dashboard', titulo: 'Dashboard', icono: 'dashboard' } },
+  { path: '/escanear', name: 'escanear', component: Pendiente, meta: { rol: 'admin', tab: 'escanear', titulo: 'Escanear equipo', icono: 'qr' } },
   { path: '/equipos', name: 'equipos', component: () => import('@/views/admin/EquiposView.vue'), meta: { rol: 'admin', tab: 'equipos' } },
   { path: '/equipos/nuevo', name: 'equipo-nuevo', component: () => import('@/views/admin/EquipoFormularioView.vue'), meta: { rol: 'admin', tab: 'equipos' } },
   { path: '/equipos/:id/editar', name: 'equipo-editar', component: () => import('@/views/admin/EquipoFormularioView.vue'), props: true, meta: { rol: 'admin', tab: 'equipos' } },
@@ -24,11 +22,11 @@ const routes = [
   { path: '/alumnos/:id', name: 'alumno-detalle', component: () => import('@/views/admin/AlumnoDetalleView.vue'), props: true, meta: { rol: 'admin', tab: 'alumnos' } },
 
   // ---------- Alumno ----------
-  { path: '/mis-prestamos', name: 'mis-prestamos', component: Pendiente, meta: { rol: 'alumno', tab: 'mis-prestamos', titulo: 'Mis préstamos', icono: 'lista' } },
-  { path: '/notificaciones', name: 'notificaciones', component: () => import('@/views/alumno/NotificacionesView.vue'), meta: { rol: 'alumno', tab: 'notificaciones' } },
+   // ---------- Alumno ----------
+  { path: '/mis-prestamos', name: 'mis-prestamos', component: () => import('@/views/alumno/MisPrestamosView.vue'), meta: { rol: 'alumno', tab: 'mis-prestamos', titulo: 'Mis préstamos', icono: 'lista' } },
+  { path: '/notificaciones', name: 'notificaciones', component: () => import('@/views/alumno/NotificacionesView.vue'), meta: { rol: 'alumno', tab: 'notificaciones', titulo: 'Notificaciones', icono: 'campana' } },
+  { path: '/ayuda', name: 'ayuda', component: () => import('@/views/alumno/AyudaView.vue'), meta: { rol: 'alumno', tab: 'ayuda', titulo: 'Ayuda', icono: 'ayuda' } },
   { path: '/perfil', name: 'perfil', component: () => import('@/views/alumno/PerfilView.vue'), meta: { rol: 'alumno', tab: 'perfil' } },
-
-  { path: '/:ruta(.*)*', redirect: '/' },
 ]
 
 export function inicioDe(rol) {
@@ -37,14 +35,12 @@ export function inicioDe(rol) {
   return { name: 'login' }
 }
 
-// Hash (/#/equipos) para que funcione en cualquier hosting estático sin configurar redirecciones.
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
   scrollBehavior: () => ({ top: 0 }),
 })
 
-// Protección por rol. Es solo para la interfaz: la API vuelve a validar el rol en cada petición.
 router.beforeEach((to) => {
   const auth = useAuthStore()
 

@@ -71,3 +71,11 @@ onUnmounted(() => navigator.serviceWorker?.removeEventListener('message', alReci
     </RouterLink>
   </nav>
 </template>
+
+<style scoped>
+/* El "?" de Ayuda no es un aviso pendiente: no usa el rojo de las notificaciones sin leer. */
+.globo-ayuda{
+    background-color: var(--acento-fondo);
+    color: inherit;
+}
+</style>

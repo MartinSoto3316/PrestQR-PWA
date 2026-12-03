@@ -36,7 +36,9 @@ self.addEventListener('push', (event) => {
     Promise.all([
       self.registration.showNotification(datos.titulo ?? 'PrestQR', {
         body: datos.cuerpo ?? '',
-        icon: '/qr-code.png',
+        // icon: imagen a color junto al aviso. badge: silueta para la barra de estado de Android
+        // (solo usa la transparencia, por eso sirve el logo negro sobre fondo transparente).
+        icon: '/icon-192.png',
         badge: '/qr-code.png',
         lang: 'es',
         data: { url: datos.url ?? '/' },

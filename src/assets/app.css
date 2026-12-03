@@ -715,6 +715,15 @@ input[readonly]{
 .interruptor:checked::after{
     transform: translateX(18px);
 }
+/* Desactivado (sin soporte, sin servidor, bloqueado o sin conexión): que no parezca que se puede tocar.
+   El motivo se explica en el texto de ayuda debajo del interruptor. */
+.interruptor:disabled{
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.dato-interruptor:has(.interruptor:disabled){
+    cursor: not-allowed;
+}
 
 /* ---------- Marca del menú (solo se ve en computadora) ---------- */
 .navegacion-marca{

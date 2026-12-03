@@ -24,7 +24,10 @@ const routes = [
   { path: '/mis-prestamos', name: 'mis-prestamos', component: () => import('@/views/alumno/MisPrestamosView.vue'), meta: { rol: 'alumno', tab: 'mis-prestamos', titulo: 'Mis préstamos', icono: 'lista' } },
   { path: '/notificaciones', name: 'notificaciones', component: () => import('@/views/alumno/NotificacionesView.vue'), meta: { rol: 'alumno', tab: 'notificaciones', titulo: 'Notificaciones', icono: 'campana' } },
   { path: '/ayuda', name: 'ayuda', component: () => import('@/views/alumno/AyudaView.vue'), meta: { rol: 'alumno', tab: 'ayuda', titulo: 'Ayuda', icono: 'ayuda' } },
-  { path: '/perfil', name: 'perfil', component: () => import('@/views/alumno/PerfilView.vue'), meta: { rol: 'alumno', tab: 'perfil' } },
+
+  // ---------- Ambos roles ----------
+  // Sin meta.rol: entra cualquier usuario con sesión. El alumno lo abre desde la barra; el admin, desde el Dashboard.
+  { path: '/perfil', name: 'perfil', component: () => import('@/views/PerfilView.vue'), meta: { tab: 'perfil' } },
 
   // Cualquier otra ruta lleva al inicio según el rol (evita pantallas en blanco).
   { path: '/:ruta(.*)*', redirect: '/' },

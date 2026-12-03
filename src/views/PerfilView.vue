@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import { api } from '@/services/api'
 import { useAuthStore } from '@/stores/auth'
 import { useToast } from '@/composables/useToast'
@@ -8,6 +8,7 @@ import { formatearFechaHora } from '@/utils/fechas'
 import { iniciales } from '@/utils/texto'
 import AppIcono from '@/components/AppIcono.vue'
 import ControlNotificaciones from '@/components/ControlNotificaciones.vue'
+import CambiarPassword from '@/components/CambiarPassword.vue'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -38,13 +39,18 @@ async function salir() {
 <template>
   <section class="pantalla">
     <header class="barra">
-      <h1><AppIcono nombre="usuario" /> Perfil</h1>
+      <h1>
+        <!-- El admin llega desde el Dashboard (no tiene pestaña de perfil): se le da cómo regresar. -->
+        <RouterLink v-if="auth.esAdmin" :to="{ name: 'dashboard' }" class="volver" aria-label="Volver"><AppIcono nombre="atras" /></RouterLink>
+        <AppIcono v-else nombre="usuario" />
+        {{ auth.esAdmin ? 'Mi perfil' : 'Perfil' }}
+      </h1>
     </header>
 
     <div class="perfil">
       <span class="avatar avatar-grande" aria-hidden="true">{{ iniciales(usuario?.nombre) }}</span>
       <strong>{{ usuario?.nombre }}</strong>
-      <span class="texto-suave">Alumno</span>
+      <span class="texto-suave">{{ auth.esAdmin ? 'Administrador' : 'Alumno' }}</span>
     </div>
 
     <div class="datos">
@@ -52,11 +58,22 @@ async function salir() {
       <div class="dato"><span>Sesión válida hasta</span><strong>{{ formatearFechaHora(auth.expiraEn) }}</strong></div>
     </div>
 
-    <div class="titulo-seccion"><h2>Avisos en este celular</h2></div>
-    <ControlNotificaciones />
+    <div class="titulo-seccion"><h2>Seguridad</h2></div>
+    <CambiarPassword />
+
+    <!-- Las notificaciones push solo son para el alumno. -->
+    <template v-if="!auth.esAdmin">
+      <div class="titulo-seccion"><h2>Avisos en este celular</h2></div>
+      <ControlNotificaciones />
+    </template>
 
     <p class="aviso">
-      ¿Algún dato es incorrecto u olvidaste tu contraseña? Acude con el encargado del laboratorio para que lo corrija.
+      <template v-if="auth.esAdmin">
+        Tu nombre y correo se cambian directamente en la base de datos (tabla usuarios).
+      </template>
+      <template v-else>
+        ¿Algún dato es incorrecto u olvidaste tu contraseña? Acude con el encargado del laboratorio para que lo corrija.
+      </template>
     </p>
 
     <button type="button" class="boton boton-peligro boton-con-icono" :disabled="saliendo" @click="salir">

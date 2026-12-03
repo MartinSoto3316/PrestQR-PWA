@@ -202,6 +202,9 @@ onMounted(cargarEstadisticas)
             <path d="M21 12a9 9 0 1 1-3-6.7" /><path d="M21 4v5h-5" />
           </svg>
         </button>
+        <RouterLink :to="{ name: 'perfil' }" class="boton-icono" title="Mi perfil" aria-label="Mi perfil">
+          <AppIcono nombre="usuario" />
+        </RouterLink>
         <button type="button" class="boton-icono" title="Cerrar sesión" @click="salir">
           <AppIcono nombre="salir" />
         </button>

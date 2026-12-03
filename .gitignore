@@ -37,3 +37,8 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Pruebas de sistema (Playwright)
+dist-pruebas
+playwright-report
+test-results

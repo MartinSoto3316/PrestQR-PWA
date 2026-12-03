@@ -84,6 +84,19 @@ npm run preview
 - `npm run build` genera la carpeta `dist/` con la app y el Service Worker.
 - `npm run preview` sirve ese build en http://localhost:4173 para probar el Service Worker y la instalación.
 
+## Pruebas
+
+| Tipo | Qué prueba | Herramienta | Comando |
+|---|---|---|---|
+| **Unitarias** | Una pieza aislada: fechas, textos, cliente de la API, sesión, push, escáner | Vitest | `npm run test:unitarias` |
+| **Integración** | La app completa (vistas + router + Pinia) con las respuestas de la API simuladas | Vitest + Vue Test Utils | `npm run test:integracion` |
+| **Sistema** | El build de producción en Chromium a 360 px: flujos completos, cámara con un QR real, modo sin conexión e instalación | Playwright | `npm run test:sistema` |
+
+- `npm test` corre las unitarias y de integración; `npm run test:todo`, las tres; `npm run test:cobertura` genera el reporte en `coverage/`.
+- La primera vez, para las de sistema, descarga el navegador: `npx playwright install chromium`.
+- Las pruebas **nunca usan la API desplegada**: las de sistema levantan `tests/sistema/api-simulada.js`, que guarda los datos en memoria. Si cambia el contrato de la API, hay que actualizarla.
+- Los códigos `CA-xx` de las pruebas son los criterios de aceptación de [`docs/CURRENT_TASK.md`](docs/CURRENT_TASK.md).
+
 ## Despliegue
 
 La app es un sitio estático: se publica el contenido de `dist/` en cualquier hosting con HTTPS (Render Static Site, Netlify, Vercel).
@@ -106,6 +119,7 @@ src/
   composables/    Lógica reutilizable (avisos)
   sw.js           Service Worker: caché y notificaciones push
 public/           Íconos de la app
+tests/            Pruebas: unitarias/, integracion/ y sistema/
 docs/             Documentación del proyecto
 vite.config.js    Configuración de Vite, proxy de la API y manifest de la PWA
 ```

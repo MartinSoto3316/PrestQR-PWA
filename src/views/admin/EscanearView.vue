@@ -5,6 +5,7 @@
 import { ref } from 'vue'
 import { api } from '@/services/api'
 import AppIcono from '@/components/AppIcono.vue'
+import FotoApi from '@/components/FotoApi.vue'
 import EscanerQr from '@/components/EscanerQr.vue'
 import FormularioPrestamo from '@/components/FormularioPrestamo.vue'
 import ConfirmarDevolucion from '@/components/ConfirmarDevolucion.vue'
@@ -50,6 +51,14 @@ function escanearOtro() {
       <div v-if="estado === 'error'" class="mensaje error">{{ error }}</div>
 
       <template v-else>
+        <!-- La foto ayuda a confirmar que el QR escaneado es del equipo que se tiene en la mano. -->
+        <div v-if="resultado.equipo.fotoActualizadaEn" class="foto-escaneo">
+          <FotoApi
+            :ruta="`/equipos/${resultado.equipo.id}/foto`"
+            :version="resultado.equipo.fotoActualizadaEn"
+            :alt="`Foto de ${resultado.equipo.nombre}`"
+          />
+        </div>
         <div class="tarjeta equipo-resumen">
           <div>
             <strong>{{ resultado.equipo.nombre }}</strong>

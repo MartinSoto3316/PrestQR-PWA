@@ -4,8 +4,8 @@ import { RouterLink } from 'vue-router'
 import { api } from '@/services/api'
 import { useToast } from '@/composables/useToast'
 import { useConexion } from '@/composables/useConexion'
-import { iniciales } from '@/utils/texto'
 import AppIcono from '@/components/AppIcono.vue'
+import EditorFoto from '@/components/EditorFoto.vue'
 import FilaPrestamo from '@/components/FilaPrestamo.vue'
 
 const props = defineProps({ id: { type: String, required: true } })
@@ -95,7 +95,16 @@ function centrar(evento) {
     <div v-else-if="!alumno" class="mensaje">Cargando…</div>
     <template v-else>
       <div class="perfil">
-        <span class="avatar avatar-grande" aria-hidden="true">{{ iniciales(alumno.nombre) }}</span>
+        <!-- El alumno puede poner su foto desde su perfil; aquí el admin la revisa, la reemplaza
+             (por ejemplo, tomándosela en el mostrador) o la quita si no permite identificarlo. -->
+        <EditorFoto
+          forma="circulo"
+          camara
+          :nombre="alumno.nombre"
+          :ruta="`/alumnos/${id}/foto`"
+          :version="alumno.fotoActualizadaEn"
+          @cambio="(version) => (alumno.fotoActualizadaEn = version)"
+        />
         <strong>{{ alumno.nombre }}</strong>
         <span class="etiqueta" :class="alumno.activo ? 'completado' : 'inactivo'">
           {{ alumno.activo ? 'Cuenta activa' : 'Cuenta desactivada' }}

@@ -296,6 +296,29 @@ button.fila:active{
     height: 72px;
     font-size: 24px;
 }
+/* Foto chica del equipo en la lista (o el ícono si no tiene foto) */
+.miniatura-equipo{
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--acento-fondo);
+    color: var(--acento);
+}
+/* Foto del equipo después de escanear su QR */
+.foto-escaneo{
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 3;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--acento-fondo);
+}
 .perfil{
     display: flex;
     flex-direction: column;

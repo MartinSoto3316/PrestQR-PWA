@@ -16,11 +16,14 @@ export class ApiError extends Error {
  * con el mensaje en español que manda el backend.
  *   api('/equipos')
  *   api('/auth/login', { method: 'POST', body: { email, password } })
+ *   api('/equipos/5/foto', { method: 'PUT', body: formData })   // multipart: el navegador pone el Content-Type
+ *   api('/equipos/5/foto?v=...', { formato: 'blob' })            // imágenes: devuelve un Blob
  */
-export async function api(ruta, { method = 'GET', body } = {}) {
+export async function api(ruta, { method = 'GET', body, formato = 'json' } = {}) {
   const auth = useAuthStore()
   const headers = {}
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const esFormulario = body instanceof FormData
+  if (body !== undefined && !esFormulario) headers['Content-Type'] = 'application/json'
   if (auth.token) headers.Authorization = `Bearer ${auth.token}`
 
   let respuesta
@@ -28,7 +31,7 @@ export async function api(ruta, { method = 'GET', body } = {}) {
     respuesta = await fetch(`${API_URL}${ruta}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body === undefined ? undefined : esFormulario ? body : JSON.stringify(body),
     })
   } catch {
     throw new ApiError('No se pudo conectar con la API. Revisa tu conexión.', 0)
@@ -45,7 +48,8 @@ export async function api(ruta, { method = 'GET', body } = {}) {
     throw new ApiError(mensaje, respuesta.status)
   }
 
-  return respuesta.status === 204 ? null : respuesta.json()
+  if (respuesta.status === 204) return null
+  return formato === 'blob' ? respuesta.blob() : respuesta.json()
 }
 
 async function mensajeDeError(respuesta) {

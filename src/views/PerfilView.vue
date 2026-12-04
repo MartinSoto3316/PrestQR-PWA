@@ -5,7 +5,7 @@ import { api } from '@/services/api'
 import { useAuthStore } from '@/stores/auth'
 import { useToast } from '@/composables/useToast'
 import { formatearFechaHora } from '@/utils/fechas'
-import { iniciales } from '@/utils/texto'
+import EditorFoto from '@/components/EditorFoto.vue'
 import AppIcono from '@/components/AppIcono.vue'
 import ControlNotificaciones from '@/components/ControlNotificaciones.vue'
 import CambiarPassword from '@/components/CambiarPassword.vue'
@@ -22,11 +22,17 @@ const saliendo = ref(false)
 onMounted(async () => {
   try {
     usuario.value = await api('/auth/me')
+    auth.actualizarUsuario(usuario.value)
   } catch (e) {
     // Sin conexión se queda con los datos de la sesión. Un 401 (cuenta desactivada) ya cierra la sesión en api.js.
     if (e.status !== 0) mostrarToast(e.message, true)
   }
 })
+
+function cambiarFoto(version) {
+  usuario.value = { ...usuario.value, fotoActualizadaEn: version }
+  auth.actualizarUsuario({ fotoActualizadaEn: version })
+}
 
 async function salir() {
   if (!window.confirm('¿Cerrar sesión en este dispositivo?')) return
@@ -48,7 +54,13 @@ async function salir() {
     </header>
 
     <div class="perfil">
-      <span class="avatar avatar-grande" aria-hidden="true">{{ iniciales(usuario?.nombre) }}</span>
+      <EditorFoto
+        forma="circulo"
+        ruta="/auth/foto"
+        :nombre="usuario?.nombre"
+        :version="usuario?.fotoActualizadaEn ?? null"
+        @cambio="cambiarFoto"
+      />
       <strong>{{ usuario?.nombre }}</strong>
       <span class="texto-suave">{{ auth.esAdmin ? 'Administrador' : 'Alumno' }}</span>
     </div>

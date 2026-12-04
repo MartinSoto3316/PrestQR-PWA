@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { api } from '@/services/api'
 import { cancelarPushAlCerrarSesion } from '@/composables/usePush'
 import { limpiarNotificaciones } from '@/composables/useNotificaciones'
+import { limpiarFotos } from '@/composables/useFoto'
 
 const CLAVE = 'prestqr.sesion'
 
@@ -29,6 +30,13 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.setItem(CLAVE, JSON.stringify(respuesta))
   }
 
+  // Cambios del propio usuario (por ejemplo, su foto de perfil o datos frescos de /auth/me):
+  // se guardan también en localStorage para que sigan ahí al reabrir la app.
+  function actualizarUsuario(datos) {
+    usuario.value = { ...usuario.value, ...datos }
+    localStorage.setItem(CLAVE, JSON.stringify({ token: token.value, expiraEn: expiraEn.value, usuario: usuario.value }))
+  }
+
   // Evita que un 401 durante el cierre de sesión (token vencido) vuelva a llamar a cerrarSesion.
   let cerrando = false
 
@@ -46,6 +54,7 @@ export const useAuthStore = defineStore('auth', () => {
       usuario.value = null
       localStorage.removeItem(CLAVE)
       limpiarNotificaciones()
+      limpiarFotos()
       // Borra las respuestas de la API guardadas para que el siguiente usuario no vea datos ajenos.
       if ('caches' in window) await caches.delete('api')
     } finally {
@@ -53,5 +62,5 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  return { token, expiraEn, usuario, autenticado, rol, esAdmin, iniciarSesion, cerrarSesion }
+  return { token, expiraEn, usuario, autenticado, rol, esAdmin, iniciarSesion, cerrarSesion, actualizarUsuario }
 })

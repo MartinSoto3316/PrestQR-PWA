@@ -4,6 +4,8 @@ import { RouterLink, useRouter } from 'vue-router'
 import { api } from '@/services/api'
 import { useToast } from '@/composables/useToast'
 import AppIcono from '@/components/AppIcono.vue'
+import EditorFoto from '@/components/EditorFoto.vue'
+import { formularioFoto } from '@/utils/imagenes'
 
 // Sin id → alta de equipo. Con id → edición (solo nombre y modelo).
 const props = defineProps({ id: { type: String, default: null } })
@@ -18,6 +20,8 @@ const modelo = ref('')
 const cargando = ref(false)
 const enviando = ref(false)
 const error = ref('')
+// Foto elegida en el alta: { foto, miniatura } ya comprimidas, o null.
+const fotoPendiente = ref(null)
 
 // Misma regla que la API: de 3 a 20 letras, números o guiones.
 const codigoValido = computed(() => /^[A-Za-z0-9-]{3,20}$/.test(codigoQr.value.trim()))
@@ -47,6 +51,17 @@ async function guardar() {
     const equipo = esEdicion.value
       ? await api(`/equipos/${props.id}`, { method: 'PUT', body: datos })
       : await api('/equipos', { method: 'POST', body: { codigoQr: codigoQr.value.trim(), ...datos } })
+
+    // El equipo ya quedó registrado: si la foto falla, se avisa y se puede volver a subir desde el detalle.
+    if (!esEdicion.value && fotoPendiente.value) {
+      try {
+        await api(`/equipos/${equipo.id}/foto`, { method: 'PUT', body: formularioFoto(fotoPendiente.value) })
+      } catch (e) {
+        mostrarToast(`Equipo registrado, pero la foto no se guardó: ${e.message}`, true)
+        router.replace({ name: 'equipo-detalle', params: { id: equipo.id } })
+        return
+      }
+    }
 
     mostrarToast(esEdicion.value ? 'Equipo actualizado' : 'Equipo registrado')
     // Al detalle, donde ya aparece el QR listo para imprimir.
@@ -78,6 +93,10 @@ async function guardar() {
     <div v-else-if="cargando" class="mensaje">Cargando…</div>
 
     <form v-else class="formulario" @submit.prevent="guardar">
+      <!-- En el alta la foto se toma aquí mismo y se sube en cuanto el equipo existe.
+           En la edición se cambia desde el detalle del equipo. -->
+      <EditorFoto v-if="!esEdicion" camara diferido @seleccion="(f) => (fotoPendiente = f)" />
+
       <label class="campo">
         <span>Código QR</span>
         <input

@@ -37,7 +37,7 @@ function escanearOtro() {
 </script>
 
 <template>
-  <section class="pantalla">
+  <section class="pantalla pantalla-angosta pantalla-escaner">
     <header class="barra">
       <h1><AppIcono nombre="qr" /> Escanear equipo</h1>
     </header>

@@ -75,7 +75,7 @@ async function guardar() {
 </script>
 
 <template>
-  <section class="pantalla">
+  <section class="pantalla pantalla-angosta">
     <header class="barra">
       <h1>
         <RouterLink

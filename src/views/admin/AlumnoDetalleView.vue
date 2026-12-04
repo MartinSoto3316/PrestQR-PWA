@@ -83,7 +83,7 @@ function centrar(evento) {
 </script>
 
 <template>
-  <section class="pantalla">
+  <section class="pantalla pantalla-angosta">
     <header class="barra">
       <h1>
         <RouterLink :to="{ name: 'alumnos' }" class="volver" aria-label="Volver"><AppIcono nombre="atras" /></RouterLink>

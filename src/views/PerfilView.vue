@@ -43,7 +43,7 @@ async function salir() {
 </script>
 
 <template>
-  <section class="pantalla">
+  <section class="pantalla pantalla-angosta">
     <header class="barra">
       <h1>
         <!-- El admin llega desde el Dashboard (no tiene pestaña de perfil): se le da cómo regresar. -->

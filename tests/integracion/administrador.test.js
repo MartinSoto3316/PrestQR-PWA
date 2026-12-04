@@ -35,7 +35,8 @@ describe('equipos', () => {
       'GET /prestamos?equipoId=1': [],
     })
     const w = await abrirApp('/equipos/nuevo', 'admin')
-    const [codigo, nombre] = w.findAll('input')
+    // Sin los <input type="file"> ocultos de la foto (cámara y galería).
+    const [codigo, nombre] = w.findAll('input:not([type="file"])')
     await nombre.setValue(' Laptop #001 ')
     for (const invalido of ['AB', 'LAP 001', 'LAP_001']) {
       await codigo.setValue(invalido)

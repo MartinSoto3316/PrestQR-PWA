@@ -141,7 +141,7 @@ onMounted(cargarPrestamos)
 </script>
 
 <template>
-  <section class="pantalla mp-raiz" :class="{ 'mp-carga': cargando }" :aria-busy="cargando">
+  <section class="pantalla pantalla-angosta mp-raiz" :class="{ 'mp-carga': cargando }" :aria-busy="cargando">
     <header class="barra">
       <h1><AppIcono :nombre="route.meta.icono" /> {{ route.meta.titulo || 'Mis préstamos' }}</h1>
       <button type="button" class="boton-icono" title="Cerrar sesión" @click="salir">

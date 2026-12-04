@@ -6,7 +6,7 @@ import { api } from '@/services/api'
 import { useConexion } from '@/composables/useConexion'
 import { useToast } from '@/composables/useToast'
 import { hoyHermosillo, sumarDias } from '@/utils/fechas'
-import { iniciales } from '@/utils/texto'
+import AvatarFoto from './AvatarFoto.vue'
 
 const props = defineProps({ equipo: { type: Object, required: true } })
 const emit = defineEmits(['registrado'])
@@ -103,7 +103,8 @@ function centrar(evento) {
       <span>Alumno</span>
       <div class="fila">
         <div class="fila-con-avatar">
-          <span class="avatar">{{ iniciales(alumno.nombre) }}</span>
+          <!-- Grande: el admin compara la foto con la persona que pide el equipo. -->
+          <AvatarFoto grande :nombre="alumno.nombre" :ruta="`/alumnos/${alumno.id}/foto`" :version="alumno.fotoActualizadaEn" />
           <div class="fila-texto">
             <strong>{{ alumno.nombre }}</strong>
             <span>{{ alumno.matricula }}</span>
@@ -138,7 +139,7 @@ function centrar(evento) {
           @click="elegir(a)"
         >
           <div class="fila-con-avatar">
-            <span class="avatar">{{ iniciales(a.nombre) }}</span>
+            <AvatarFoto :nombre="a.nombre" :ruta="`/alumnos/${a.id}/foto`" :version="a.fotoActualizadaEn" />
             <div class="fila-texto">
               <strong>{{ a.nombre }}</strong>
               <span>{{ a.matricula }}<template v-if="!a.activo"> · Cuenta desactivada</template></span>

@@ -39,7 +39,7 @@ const contactar = () => {
 </script>
 
 <template>
-  <section class="pantalla ay-raiz">
+  <section class="pantalla pantalla-angosta ay-raiz">
     <header class="barra">
       <h1><AppIcono nombre="ayuda" /> Centro de Ayuda</h1>
     </header>

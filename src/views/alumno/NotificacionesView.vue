@@ -36,7 +36,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="pantalla">
+  <section class="pantalla pantalla-angosta">
     <header class="barra">
       <h1><AppIcono nombre="campana" /> Notificaciones</h1>
     </header>

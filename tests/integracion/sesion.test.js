@@ -62,8 +62,9 @@ describe('protección de rutas', () => {
   })
 
   it('un administrador no entra a las pantallas del alumno', async () => {
+    // /perfil ya no sirve para esta prueba: es de ambos roles ("Mi perfil" del admin).
     simularApi({ 'GET /estadisticas': SIN_ESTADISTICAS })
-    await abrirApp('/perfil', 'admin')
+    await abrirApp('/mis-prestamos', 'admin')
     expect(rutaActual()).toBe('dashboard')
   })
 })

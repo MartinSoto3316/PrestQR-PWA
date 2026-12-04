@@ -44,7 +44,7 @@ function volver() {
 </script>
 
 <template>
-  <section class="pantalla">
+  <section class="pantalla pantalla-angosta">
     <header class="barra">
       <h1>
         <button type="button" class="volver boton-transparente" aria-label="Volver" @click="volver">

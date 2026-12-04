@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { api } from '@/services/api'
 import AppIcono from '@/components/AppIcono.vue'
+import FotoApi from '@/components/FotoApi.vue'
 
 const equipos = ref([])
 const cargando = ref(true)
@@ -77,9 +78,16 @@ onUnmounted(() => window.removeEventListener('online', cargarEquipos))
           :to="{ name: 'equipo-detalle', params: { id: e.id } }"
           class="fila"
         >
-          <div class="fila-texto">
-            <strong>{{ e.nombre }}</strong>
-            <span>{{ e.codigoQr }} · {{ e.modelo ?? 'Sin modelo' }}</span>
+          <div class="fila-con-avatar">
+            <span class="miniatura-equipo" aria-hidden="true">
+              <FotoApi :ruta="`/equipos/${e.id}/foto`" :version="e.fotoActualizadaEn" miniatura>
+                <AppIcono nombre="equipo" />
+              </FotoApi>
+            </span>
+            <div class="fila-texto">
+              <strong>{{ e.nombre }}</strong>
+              <span>{{ e.codigoQr }} · {{ e.modelo ?? 'Sin modelo' }}</span>
+            </div>
           </div>
           <span class="etiqueta" :class="e.estado">{{ e.estado === 'disponible' ? 'Disponible' : 'Prestado' }}</span>
         </RouterLink>

@@ -2,8 +2,9 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { api } from '@/services/api'
-import { iniciales, normalizar } from '@/utils/texto'
+import { normalizar } from '@/utils/texto'
 import AppIcono from '@/components/AppIcono.vue'
+import AvatarFoto from '@/components/AvatarFoto.vue'
 
 const alumnos = ref([])
 const cargando = ref(true)
@@ -89,7 +90,7 @@ onUnmounted(() => window.removeEventListener('online', cargarAlumnos))
           :class="{ 'fila-inactiva': !a.activo }"
         >
           <div class="fila-con-avatar">
-            <span class="avatar" aria-hidden="true">{{ iniciales(a.nombre) }}</span>
+            <AvatarFoto :nombre="a.nombre" :ruta="`/alumnos/${a.id}/foto`" :version="a.fotoActualizadaEn" />
             <div class="fila-texto">
               <strong>{{ a.nombre }}</strong>
               <span>{{ a.matricula }}<template v-if="a.carrera"> · {{ a.carrera }}</template></span>

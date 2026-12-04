@@ -5,6 +5,7 @@ import QRCode from 'qrcode'
 import { api } from '@/services/api'
 import { useToast } from '@/composables/useToast'
 import AppIcono from '@/components/AppIcono.vue'
+import EditorFoto from '@/components/EditorFoto.vue'
 
 const props = defineProps({ id: { type: String, required: true } })
 const router = useRouter()
@@ -80,7 +81,7 @@ function fecha(valor) {
 </script>
 
 <template>
-  <section class="pantalla">
+  <section class="pantalla pantalla-angosta">
     <header class="barra">
       <h1>
         <RouterLink :to="{ name: 'equipos' }" class="volver" aria-label="Volver"><AppIcono nombre="atras" /></RouterLink>
@@ -91,6 +92,13 @@ function fecha(valor) {
     <div v-if="error" class="mensaje error">{{ error }}</div>
     <div v-else-if="!equipo" class="mensaje">Cargando…</div>
     <template v-else>
+      <EditorFoto
+        :ruta="`/equipos/${id}/foto`"
+        :version="equipo.fotoActualizadaEn"
+        camara
+        @cambio="(version) => (equipo.fotoActualizadaEn = version)"
+      />
+
       <div class="tarjeta qr-tarjeta">
         <img v-if="qrUrl" :src="qrUrl" :alt="`Código QR de ${equipo.codigoQr}`" class="qr-imagen">
         <strong>{{ equipo.codigoQr }}</strong>

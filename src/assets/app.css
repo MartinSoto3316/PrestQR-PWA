@@ -172,7 +172,7 @@ a{
 
 .estadisticas{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     margin-bottom: 16px;
 }
@@ -296,6 +296,29 @@ button.fila:active{
     height: 72px;
     font-size: 24px;
 }
+/* Foto chica del equipo en la lista (o el ícono si no tiene foto) */
+.miniatura-equipo{
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--acento-fondo);
+    color: var(--acento);
+}
+/* Foto del equipo después de escanear su QR */
+.foto-escaneo{
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 3;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--acento-fondo);
+}
 .perfil{
     display: flex;
     flex-direction: column;
@@ -361,7 +384,7 @@ button.fila:active{
 }
 .acciones{
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     margin-top: 20px;
 }
@@ -753,18 +776,18 @@ input[readonly]{
     /* Listas en dos columnas; los mensajes (vacío, error, cargando) ocupan todo el ancho */
     .lista{
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .lista > .mensaje{
         grid-column: 1 / -1;
     }
 
     .estadisticas{
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     .datos{
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     /* Los formularios se quedan angostos: un campo de 900 px de ancho es difícil de leer */
@@ -809,7 +832,7 @@ input[readonly]{
     }
 
     .lista{
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     /* Pantallas de detalle: tarjeta y datos con el mismo ancho */
     .datos,
@@ -1115,5 +1138,75 @@ button.fila:disabled{
     .escanear-otro,
     .pantalla > .equipo-resumen{
         max-width: 560px;
+    }
+}
+
+/* ---------- Pantallas de una columna en tablet y computadora ----------
+   Formularios, detalles, escanear y las vistas del alumno se muestran como
+   una columna centrada: título, tarjetas, campos y botones con el mismo ancho.
+   Las listas y el dashboard siguen usando todo el ancho. */
+@media (min-width: 768px){
+    .pantalla.pantalla-angosta{
+        max-width: 760px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .pantalla.pantalla-escaner{
+        max-width: 560px;
+    }
+    /* Dentro de la columna, cada bloque ocupa todo el ancho (sin topes distintos) */
+    .pantalla-angosta :is(.formulario, .codigo-manual, .acciones, .datos, .qr-tarjeta,
+        .equipo-resumen, .bloque-password, .boton-suelto, .situacion,
+        .control-notificaciones, .lista-una-columna, .escanear-otro){
+        max-width: none;
+    }
+    /* La cámara ocupa el ancho de la columna, igual que el campo de código */
+    .pantalla-escaner .camara{
+        max-width: none;
+        margin: 8px 0 12px;
+    }
+}
+/* Listas dentro de una pantalla angosta (historial de préstamos): máximo 2 columnas */
+@media (min-width: 1024px){
+    .pantalla-angosta .lista{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Computadora: la columna centrada usa casi todo el ancho ----------
+   Mismo ancho que las listas (1100 px) para que no queden franjas vacías a los lados. */
+@media (min-width: 1024px){
+    .pantalla.pantalla-angosta,
+    .pantalla.pantalla-escaner{
+        max-width: 1100px;
+    }
+    /* Escanear: cámara a la izquierda; instrucciones y código manual a la derecha */
+    .pantalla-escaner .escaner{
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+        column-gap: 32px;
+        row-gap: 12px;
+        align-items: start;
+    }
+    .pantalla-escaner .escaner > :first-child{
+        grid-column: 1;
+        grid-row: 1 / 4;
+        margin-top: 0;
+    }
+    .pantalla-escaner .escaner > :not(:first-child){
+        grid-column: 2;
+    }
+    .pantalla-escaner .escaner > p{
+        margin: 0;
+        text-align: left;
+        font-size: 16px;
+    }
+    .pantalla-escaner .escaner > .codigo-manual{
+        margin-top: 0;
+    }
+    /* Que la cámara quepa en pantallas de laptop sin hacer scroll */
+    .pantalla-escaner .camara{
+        max-width: min(100%, 60vh);
     }
 }

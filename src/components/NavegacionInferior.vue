@@ -19,6 +19,7 @@ const pestanasAdmin = [
 
 const pestanasAlumno = [
   { ruta: 'mis-prestamos', icono: 'lista', texto: 'Mis préstamos' },
+  { ruta: 'catalogo', icono: 'equipo', texto: 'Equipos' },
   { ruta: 'notificaciones', icono: 'campana', texto: 'Notificaciones' },
   { ruta: 'ayuda', icono: 'ayuda', texto: 'Ayuda' }, 
   { ruta: 'perfil', icono: 'usuario', texto: 'Perfil' },

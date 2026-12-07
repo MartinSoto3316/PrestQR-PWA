@@ -22,6 +22,7 @@ const routes = [
 
   // ---------- Alumno ----------
   { path: '/mis-prestamos', name: 'mis-prestamos', component: () => import('@/views/alumno/MisPrestamosView.vue'), meta: { rol: 'alumno', tab: 'mis-prestamos', titulo: 'Mis préstamos', icono: 'lista' } },
+  { path: '/catalogo', name: 'catalogo', component: () => import('@/views/alumno/EquiposAlumnoView.vue'), meta: { rol: 'alumno', tab: 'catalogo', titulo: 'Equipos', icono: 'equipo' } },
   { path: '/notificaciones', name: 'notificaciones', component: () => import('@/views/alumno/NotificacionesView.vue'), meta: { rol: 'alumno', tab: 'notificaciones', titulo: 'Notificaciones', icono: 'campana' } },
   { path: '/ayuda', name: 'ayuda', component: () => import('@/views/alumno/AyudaView.vue'), meta: { rol: 'alumno', tab: 'ayuda', titulo: 'Ayuda', icono: 'ayuda' } },
 

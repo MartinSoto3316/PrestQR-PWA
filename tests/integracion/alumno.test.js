@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { abrirApp, boton, error, esperarRuta, simularApi } from './ayudas'
+import { abrirApp, boton, error, esperar, esperarRuta, simularApi } from './ayudas'
 
 const prestamo = (id, nombre, fechaLimite, extra = {}) => ({
   id, equipoId: id, equipoNombre: nombre, equipoCodigoQr: `EQ-00${id}`, estado: 'activo',
@@ -45,6 +45,38 @@ describe('mis préstamos', () => {
   })
 })
 
+describe('equipos (catálogo)', () => {
+  const API = {
+    'GET /notificaciones': [],
+    'GET /catalogo': [
+      { id: 1, nombre: 'Laptop Dell', modelo: 'Latitude 5420', estado: 'disponible', fotoActualizadaEn: null },
+      { id: 2, nombre: 'Cámara Canon', modelo: null, estado: 'prestado', fotoActualizadaEn: null },
+    ],
+  }
+  const nombres = (w) => w.findAll('.lista .fila strong').map((s) => s.text())
+
+  it('cuenta y filtra disponibles y prestados', async () => {
+    simularApi(API)
+    const w = await abrirApp('/catalogo', 'alumno')
+    expect(nombres(w)).toEqual(['Laptop Dell', 'Cámara Canon'])
+    await boton(w, 'Prestados (1)').trigger('click')
+    expect(nombres(w)).toEqual(['Cámara Canon'])
+    await boton(w, 'Disponibles (1)').trigger('click')
+    expect(nombres(w)).toEqual(['Laptop Dell'])
+  })
+
+  it('al tocar un equipo abre su ficha', async () => {
+    simularApi(API)
+    const w = await abrirApp('/catalogo', 'alumno')
+    await w.findAll('.lista .fila')[1].trigger('click')
+    await esperar()
+    const ficha = w.get('.ficha')
+    expect(ficha.text()).toContain('Cámara Canon')
+    expect(ficha.text()).toContain('Sin modelo registrado')
+    expect(ficha.text()).toContain('prestado en este momento')
+  })
+})
+
 it('las notificaciones nuevas aparecen en el globo y se marcan como leídas al abrirlas', async () => {
   const llamadas = simularApi({
     'GET /notificaciones': [
@@ -60,7 +92,7 @@ it('las notificaciones nuevas aparecen en el globo y se marcan como leídas al a
   expect(globo().text()).toBe('1')
   expect(llamadas.some((l) => l.clave.startsWith('PATCH'))).toBe(false)
 
-  await w.findAll('.navegacion a')[1].trigger('click')
+  await w.findAll('.navegacion a').find((a) => a.text().includes('Notificaciones')).trigger('click')
   await esperarRuta('notificaciones')
   expect(llamadas.at(-1).clave).toBe('PATCH /notificaciones/leidas')
   expect(w.findAll('.notificacion.nueva')).toHaveLength(1)

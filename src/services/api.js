@@ -52,13 +52,26 @@ export async function api(ruta, { method = 'GET', body, formato = 'json' } = {})
   return formato === 'blob' ? respuesta.blob() : respuesta.json()
 }
 
+// Si el backend manda un mensaje propio (detail o error de validación), se muestra tal cual:
+// ya viene en español y explica qué pasó. Si no manda nada (ruta inexistente, servidor caído,
+// error del proxy…), se usa un mensaje genérico entendible en lugar del código HTTP.
 async function mensajeDeError(respuesta) {
   try {
     const problema = await respuesta.json()
     // Errores de validación de ASP.NET: { errors: { Campo: ["mensaje"] } }
     const primerError = problema.errors && Object.values(problema.errors).flat()[0]
-    return problema.detail ?? primerError ?? problema.title ?? `Error ${respuesta.status}`
+    if (problema.detail ?? primerError) return problema.detail ?? primerError
   } catch {
-    return `La API respondió ${respuesta.status}`
+    // La respuesta no traía JSON: se usa el mensaje genérico.
   }
+  console.warn(`API ${respuesta.url} respondió ${respuesta.status} sin mensaje`)
+  return mensajeGenerico(respuesta.status)
+}
+
+function mensajeGenerico(status) {
+  if (status === 401) return 'Tu sesión expiró. Vuelve a iniciar sesión.'
+  if (status === 403) return 'No tienes permiso para ver esta información.'
+  if (status === 404) return 'Esta sección no está disponible por ahora. Intenta más tarde.'
+  if (status >= 500) return 'Hubo un error en el sistema. Intenta de nuevo en unos minutos.'
+  return 'No se pudo completar la acción. Intenta de nuevo.'
 }

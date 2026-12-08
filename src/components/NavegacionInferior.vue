@@ -3,7 +3,9 @@ import { computed, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useNotificaciones } from '@/composables/useNotificaciones'
+import { iniciales } from '@/utils/texto'
 import AppIcono from './AppIcono.vue'
+import FotoApi from './FotoApi.vue'
 
 const auth = useAuthStore()
 const route = useRoute()
@@ -70,10 +72,89 @@ onUnmounted(() => navigator.serviceWorker?.removeEventListener('message', alReci
       
       <span>{{ p.texto }}</span>
     </RouterLink>
+
+    <!-- Usuario conectado, al pie del menú lateral (solo en computadora; en celular no cabe en la barra
+         y ya está en Perfil). Lleva a su perfil. -->
+    <RouterLink
+      v-if="auth.usuario"
+      :to="{ name: 'perfil' }"
+      class="navegacion-usuario"
+      :title="`Conectado como ${auth.usuario.nombre} (${auth.usuario.email})`"
+    >
+      <span class="navegacion-avatar" aria-hidden="true">
+        <FotoApi ruta="/auth/foto" :version="auth.usuario.fotoActualizadaEn ?? null" miniatura>
+          {{ iniciales(auth.usuario.nombre) }}
+        </FotoApi>
+      </span>
+      <span class="navegacion-usuario-texto">
+        <strong class="texto-cortado">{{ auth.usuario.nombre }}</strong>
+        <small>{{ auth.esAdmin ? 'Administrador' : 'Alumno' }}</small>
+        <small class="texto-cortado">{{ auth.usuario.email }}</small>
+      </span>
+    </RouterLink>
   </nav>
 </template>
 
 <style scoped>
+/* En celular y tablet la tarjeta del usuario no se muestra (la barra inferior solo lleva pestañas). */
+.navegacion .navegacion-usuario{
+    display: none;
+}
+@media (min-width: 1024px){
+    .navegacion a.navegacion-usuario{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        /* Pegada al fondo y a los lados del menú: compensa su relleno (20px arriba/abajo, 12px a los lados). */
+        margin: auto -12px -20px;
+        padding: 16px 24px 20px;
+        border-radius: 0;
+        background-color: #ffffff;
+        color: var(--texto);
+    }
+    .navegacion a.navegacion-usuario:hover{
+        background-color: #ffffff;
+        color: var(--texto);
+    }
+    .navegacion a.navegacion-usuario:focus-visible{
+        outline: 3px solid var(--acento);
+        outline-offset: -4px;
+    }
+    .navegacion a.navegacion-usuario:hover strong{
+        text-decoration: underline;
+    }
+}
+.navegacion-avatar{
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: var(--acento-fondo);
+    color: var(--acento);
+    font-size: 14px;
+    font-weight: 700;
+}
+.navegacion-avatar :deep(.foto-api){
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.navegacion-usuario-texto{
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+}
+.navegacion-usuario-texto strong{
+    font-size: 14px;
+}
+.navegacion-usuario-texto small{
+    font-size: 12px;
+    color: var(--texto-suave);
+}
 /* El "?" de Ayuda no es un aviso pendiente: no usa el rojo de las notificaciones sin leer. */
 .globo-ayuda{
     background-color: var(--acento-fondo);

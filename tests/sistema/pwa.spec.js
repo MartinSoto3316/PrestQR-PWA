@@ -18,7 +18,7 @@ test('el manifest permite instalar la app y sus íconos existen (CA-24)', async 
   }
 })
 
-test('sin conexión abre, muestra lo ya consultado y no deja registrar (CA-22)', async ({ page, context }) => {
+test('sin conexión abre y muestra lo ya consultado (CA-22)', async ({ page, context }) => {
   await page.goto('/')
   await esperarServiceWorker(page)
   await entrarComoAdmin(page)
@@ -36,12 +36,46 @@ test('sin conexión abre, muestra lo ya consultado y no deja registrar (CA-22)',
 
   await context.setOffline(false)
   await expect(page.getByText('Sin conexión a internet')).toHaveCount(0)
+})
+
+test('sin conexión la devolución se guarda con su hora y se envía al volver la red (D-A6)', async ({ page, context }) => {
+  await page.goto('/')
+  await esperarServiceWorker(page)
+  await entrarComoAdmin(page)
+  // Al abrir Escanear con red se guarda la copia de préstamos activos (CAM-001 está prestada).
   await menu(page, 'Escanear').click()
-  await buscarCodigo(page, 'CAM-001')
-  const confirmar = page.getByRole('button', { name: 'Confirmar devolución' })
-  await expect(confirmar).toBeEnabled()
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('prestqr.prestamosActivos') ?? '')).toContain('CAM-001')
+
   await context.setOffline(true)
-  await expect(confirmar).toBeDisabled()
+  await page.reload()
+  await expect(page.getByText('Sin conexión a internet')).toBeVisible()
+
+  // Prestar sigue necesitando red.
+  await buscarCodigo(page, 'LAP-001')
+  await expect(page.getByText('Para prestar se necesita conexión')).toBeVisible()
+  await page.getByRole('button', { name: 'Escanear otro' }).click()
+
+  await buscarCodigo(page, 'CAM-001')
+  await expect(page.getByText('Datos guardados en el celular')).toBeVisible()
+  const antes = Date.now()
+  await page.getByRole('button', { name: 'Confirmar devolución' }).click()
+  await expect(page.getByText('1 devolución guardada sin enviar')).toBeVisible()
+
+  // Simula que la red vuelve un rato después.
+  await page.waitForTimeout(1500)
+  const despuesDeEsperar = Date.now()
+  await context.setOffline(false)
+  await expect(page.getByText('Devolución sincronizada')).toBeVisible()
+  await expect(page.locator('.aviso-pendientes')).toHaveCount(0)
+
+  // Quedó completada con la hora de la confirmación, no con la de la sincronización.
+  const token = await page.evaluate(() => JSON.parse(localStorage.getItem('prestqr.sesion')).token)
+  const completados = await (await page.request.get('/api/prestamos?estado=completado', {
+    headers: { Authorization: `Bearer ${token}` },
+  })).json()
+  const devuelta = new Date(completados.find((p) => p.equipoCodigoQr === 'CAM-001').fechaDevolucion).getTime()
+  expect(devuelta).toBeGreaterThanOrEqual(antes - 1000)
+  expect(devuelta).toBeLessThan(despuesDeEsperar)
 })
 
 test('al cerrar sesión se borran los datos guardados para el siguiente usuario', async ({ page }) => {

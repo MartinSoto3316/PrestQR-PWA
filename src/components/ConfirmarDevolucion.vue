@@ -1,7 +1,9 @@
 <script setup>
-// Confirmación de devolución de un equipo prestado. La fecha y hora de devolución las pone el servidor.
+// Confirmación de devolución de un equipo prestado.
+// Con red, la fecha y hora las pone el servidor. Sin red, la devolución se guarda en el celular
+// con la hora de este momento y se envía al volver la conexión (D-A6, useDevolucionesPendientes).
 import { ref } from 'vue'
-import { api } from '@/services/api'
+import { registrarDevolucion } from '@/composables/useDevolucionesPendientes'
 import { useConexion } from '@/composables/useConexion'
 import { useToast } from '@/composables/useToast'
 import { formatearFecha, formatearFechaHora } from '@/utils/fechas'
@@ -15,12 +17,12 @@ const enviando = ref(false)
 const error = ref('')
 
 async function confirmar() {
-  if (enviando.value || !enLinea.value) return
+  if (enviando.value) return
   enviando.value = true
   error.value = ''
   try {
-    await api(`/prestamos/${props.prestamo.id}/devolucion`, { method: 'POST' })
-    mostrarToast('Devolución registrada')
+    const { enCola } = await registrarDevolucion(props.prestamo)
+    mostrarToast(enCola ? 'Devolución guardada: se enviará al volver la conexión' : 'Devolución registrada')
     emit('devuelto')
   } catch (e) {
     // Por ejemplo 409 si la devolución ya se registró desde otro celular.
@@ -53,9 +55,11 @@ async function confirmar() {
 
     <div v-if="error" class="mensaje error">{{ error }}</div>
 
-    <button type="button" class="boton boton-principal" :disabled="enviando || !enLinea" @click="confirmar">
+    <button type="button" class="boton boton-principal" :disabled="enviando" @click="confirmar">
       {{ enviando ? 'Registrando…' : 'Confirmar devolución' }}
     </button>
-    <p v-if="!enLinea" class="texto-suave texto-centro">Sin conexión: no se pueden registrar devoluciones.</p>
+    <p v-if="!enLinea" class="texto-suave texto-centro">
+      Sin conexión: la devolución se guarda en el celular con la hora de ahora y se envía al volver la red.
+    </p>
   </div>
 </template>

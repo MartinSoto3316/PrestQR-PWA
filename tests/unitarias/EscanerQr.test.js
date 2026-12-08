@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 
 // La cámara se sustituye por un componente vacío al que se le disparan los eventos a mano.
@@ -6,7 +6,13 @@ vi.mock('vue-qrcode-reader', () => ({
   QrcodeStream: { name: 'QrcodeStream', props: ['paused'], emits: ['detect', 'camera-on', 'error'], template: '<div><slot /></div>' },
 }))
 
+// El pip y la vibración se prueban aparte (avisoLectura.test.js); aquí solo importa cuándo se piden.
+vi.mock('@/utils/avisoLectura', () => ({ avisarLectura: vi.fn() }))
+
 import EscanerQr from '@/components/EscanerQr.vue'
+import { avisarLectura } from '@/utils/avisoLectura'
+
+beforeEach(() => avisarLectura.mockClear())
 
 const camara = (w) => w.findComponent({ name: 'QrcodeStream' })
 
@@ -23,6 +29,7 @@ it('no procesa dos veces el mismo QR y pausa la cámara', async () => {
   await w.vm.$nextTick()
   expect(w.emitted('codigo')).toHaveLength(1)
   expect(camara(w).props('paused')).toBe(true)
+  expect(avisarLectura).toHaveBeenCalledOnce() // un solo pip
 })
 
 it('ignora lecturas vacías', () => {
@@ -30,6 +37,7 @@ it('ignora lecturas vacías', () => {
   camara(w).vm.$emit('detect', [])
   camara(w).vm.$emit('detect', [{ rawValue: '  ' }])
   expect(w.emitted('codigo')).toBeUndefined()
+  expect(avisarLectura).not.toHaveBeenCalled()
 })
 
 it('permite escribir el código a mano', async () => {
@@ -41,6 +49,7 @@ it('permite escribir el código a mano', async () => {
   expect(boton.element.disabled).toBe(false)
   await w.get('form').trigger('submit')
   expect(w.emitted('codigo')).toEqual([['LAP-001']])
+  expect(avisarLectura).not.toHaveBeenCalled() // a mano no suena
 })
 
 it.each([

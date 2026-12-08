@@ -43,7 +43,7 @@ async function salir() {
 </script>
 
 <template>
-  <section class="pantalla pantalla-angosta">
+  <section class="pantalla pantalla-angosta pantalla-perfil">
     <header class="barra">
       <h1>
         <!-- El admin llega desde el Dashboard (no tiene pestaña de perfil): se le da cómo regresar. -->
@@ -53,43 +53,51 @@ async function salir() {
       </h1>
     </header>
 
-    <div class="perfil">
-      <EditorFoto
-        forma="circulo"
-        ruta="/auth/foto"
-        :nombre="usuario?.nombre"
-        :version="usuario?.fotoActualizadaEn ?? null"
-        @cambio="cambiarFoto"
-      />
-      <strong>{{ usuario?.nombre }}</strong>
-      <span class="texto-suave">{{ auth.esAdmin ? 'Administrador' : 'Alumno' }}</span>
+    <!-- En celular y tablet todo va en una columna; en computadora, la tarjeta del usuario a la
+         izquierda y los ajustes a la derecha (ver "Pantallas de detalle en dos columnas" en app.css). -->
+    <div class="detalle-dos-columnas">
+      <aside class="detalle-lateral perfil-lateral">
+        <div class="perfil">
+          <EditorFoto
+            forma="circulo"
+            ruta="/auth/foto"
+            :nombre="usuario?.nombre"
+            :version="usuario?.fotoActualizadaEn ?? null"
+            @cambio="cambiarFoto"
+          />
+          <strong>{{ usuario?.nombre }}</strong>
+          <span class="texto-suave">{{ auth.esAdmin ? 'Administrador' : 'Alumno' }}</span>
+        </div>
+
+        <div class="datos">
+          <div class="dato"><span>Correo</span><strong class="texto-cortado">{{ usuario?.email }}</strong></div>
+          <div class="dato"><span>Sesión válida hasta</span><strong>{{ formatearFechaHora(auth.expiraEn) }}</strong></div>
+        </div>
+      </aside>
+
+      <div class="detalle-principal">
+        <div class="titulo-seccion"><h2>Seguridad</h2></div>
+        <CambiarPassword />
+
+        <!-- Las notificaciones push solo son para el alumno. -->
+        <template v-if="!auth.esAdmin">
+          <div class="titulo-seccion"><h2>Avisos en este celular</h2></div>
+          <ControlNotificaciones />
+        </template>
+
+        <p class="aviso">
+          <template v-if="auth.esAdmin">
+            Tu nombre y correo se cambian directamente en la base de datos (tabla usuarios).
+          </template>
+          <template v-else>
+            ¿Algún dato es incorrecto u olvidaste tu contraseña? Acude con el encargado del laboratorio para que lo corrija.
+          </template>
+        </p>
+
+        <button type="button" class="boton boton-peligro boton-con-icono" :disabled="saliendo" @click="salir">
+          <AppIcono nombre="salir" /> {{ saliendo ? 'Cerrando sesión…' : 'Cerrar sesión' }}
+        </button>
+      </div>
     </div>
-
-    <div class="datos">
-      <div class="dato"><span>Correo</span><strong class="texto-cortado">{{ usuario?.email }}</strong></div>
-      <div class="dato"><span>Sesión válida hasta</span><strong>{{ formatearFechaHora(auth.expiraEn) }}</strong></div>
-    </div>
-
-    <div class="titulo-seccion"><h2>Seguridad</h2></div>
-    <CambiarPassword />
-
-    <!-- Las notificaciones push solo son para el alumno. -->
-    <template v-if="!auth.esAdmin">
-      <div class="titulo-seccion"><h2>Avisos en este celular</h2></div>
-      <ControlNotificaciones />
-    </template>
-
-    <p class="aviso">
-      <template v-if="auth.esAdmin">
-        Tu nombre y correo se cambian directamente en la base de datos (tabla usuarios).
-      </template>
-      <template v-else>
-        ¿Algún dato es incorrecto u olvidaste tu contraseña? Acude con el encargado del laboratorio para que lo corrija.
-      </template>
-    </p>
-
-    <button type="button" class="boton boton-peligro boton-con-icono" :disabled="saliendo" @click="salir">
-      <AppIcono nombre="salir" /> {{ saliendo ? 'Cerrando sesión…' : 'Cerrar sesión' }}
-    </button>
   </section>
 </template>

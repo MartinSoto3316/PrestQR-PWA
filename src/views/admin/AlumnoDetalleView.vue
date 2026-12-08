@@ -100,6 +100,7 @@ function centrar(evento) {
         <EditorFoto
           forma="circulo"
           camara
+          menu-al-tocar
           :nombre="alumno.nombre"
           :ruta="`/alumnos/${id}/foto`"
           :version="alumno.fotoActualizadaEn"

@@ -79,12 +79,22 @@ describe('errores', () => {
     })
   })
 
-  it('sin red lanza ApiError con status 0', async () => {
+  it('si no hay respuesta lanza ApiError con status 0 y un mensaje sin términos técnicos', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
     const error = await api('/x').catch((e) => e)
     expect(error).toBeInstanceOf(ApiError)
     expect(error.status).toBe(0)
-    expect(error.message).toContain('No se pudo conectar')
+    expect(error.message).toBe('No se pudo conectar con PrestQR. Revisa tu internet e intenta de nuevo en un momento.')
+    expect(error.message).not.toMatch(/API|servidor/)
+  })
+
+  it('sin internet explica que esa información no está guardada en el celular', async () => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
+    const error = await api('/x').catch((e) => e)
+    expect(error.status).toBe(0)
+    expect(error.message).toContain('Sin conexión a internet')
+    expect(error.message).toContain('no está guardada en el celular')
   })
 })
 

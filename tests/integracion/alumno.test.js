@@ -43,6 +43,32 @@ describe('mis préstamos', () => {
     await w.get('.mp-buscador input').setValue('eq-001')
     expect(titulos(w)).toEqual(['Laptop'])
   })
+
+  it('el historial dice si se devolvió a tiempo y al abrirlo muestra las fechas', async () => {
+    simularApi({
+      ...API,
+      'GET /mis-prestamos?estado=completado': [
+        prestamo(4, 'Proyector', '2026-11-20', { estado: 'completado', fechaDevolucion: '2026-11-19T18:00:00Z' }),
+        // 06:00 UTC del 23 son las 23:00 del 22 en Hermosillo: 2 días después del límite.
+        prestamo(5, 'Tripié', '2026-11-20', { estado: 'completado', fechaDevolucion: '2026-11-23T06:00:00Z', observaciones: 'Sin funda' }),
+      ],
+    })
+    const w = await abrirApp('/mis-prestamos', 'alumno')
+    expect(w.findAll('.mp-fila .mp-fila-detalle').map((d) => d.text())).toEqual([
+      'Devuelto el 19/11/2026 · A tiempo',
+      'Devuelto el 22/11/2026 · Con 2 días de retraso',
+    ])
+
+    const tripie = w.findAll('.mp-fila-cabecera')[1]
+    expect(tripie.attributes('aria-expanded')).toBe('false')
+    await tripie.trigger('click')
+    expect(tripie.attributes('aria-expanded')).toBe('true')
+    const detalles = w.get('#mp-historial-5').text()
+    expect(detalles).toContain('Prestado el:25/11/2026')
+    expect(detalles).toContain('Fecha límite:20/11/2026')
+    expect(detalles).toContain('Devuelto el:22/11/2026')
+    expect(detalles).toContain('Observaciones:Sin funda')
+  })
 })
 
 describe('equipos (catálogo)', () => {

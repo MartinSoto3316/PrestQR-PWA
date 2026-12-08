@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '@/services/api'
-import { formatearFecha, formatearFechaHora } from '@/utils/fechas'
+import { diasEntre, formatearFecha, formatearFechaHora } from '@/utils/fechas'
 import { useAuthStore } from '@/stores/auth'
 import { useToast } from '@/composables/useToast'
 import AppIcono from '@/components/AppIcono.vue'
@@ -94,6 +94,17 @@ const detalle = (p) => {
   return { vencido, urgente, texto, avance: Math.round(avance * 100), colorBarra }
 }
 
+// Préstamo devuelto: ¿a tiempo o con cuántos días de retraso? Se compara el día de la devolución
+// en Hermosillo con la fecha límite (igual que el detalle del préstamo del administrador).
+const devolucion = (p) => {
+  if (!p.fechaDevolucion || !p.fechaLimite) return { texto: 'Devuelto', tarde: false }
+  const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Hermosillo' }).format(new Date(p.fechaDevolucion))
+  const retraso = diasEntre(p.fechaLimite, dia)
+  return retraso > 0
+    ? { texto: `Con ${plural(retraso, 'día', 'días')} de retraso`, tarde: true }
+    : { texto: 'A tiempo', tarde: false }
+}
+
 // --- VISTAS COMPUTADAS ---
 const activosVista = computed(() => activos.value.map((p) => ({ ...p, _d: detalle(p) })))
 
@@ -115,7 +126,7 @@ const activosFiltrados = computed(() => {
 })
 
 const historialFiltrado = computed(() => {
-  let lista = historial.value
+  let lista = historial.value.map((h) => ({ ...h, _dev: devolucion(h) }))
   if (busqueda.value.trim()) {
     const t = busqueda.value.toLowerCase()
     lista = lista.filter(h => 
@@ -249,20 +260,54 @@ onMounted(cargarPrestamos)
         {{ busqueda ? 'No se encontraron préstamos en el historial.' : 'Aún no tienes préstamos devueltos.' }}
       </div>
 
-      <div v-for="h in historialFiltrado" :key="h.id" class="mp-fila" @click="toggleExpandir(h.id)">
-        <span class="mp-check" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-        </span>
-        <div class="mp-fila-texto">
-          <div class="mp-fila-titulo-grupo">
-            <span class="mp-fila-titulo">{{ nombreEquipo(h) }}</span>
-            <span v-if="h.equipoCodigoQr" class="mp-codigo">{{ h.equipoCodigoQr }}</span>
-          </div>
-          <span class="mp-fila-detalle">
-            Devuelto el {{ formatearFecha(h.fechaDevolucion) }}
+      <div v-for="h in historialFiltrado" :key="h.id" class="mp-fila" :class="{ 'mp-abierta': estaExpandido(h.id) }">
+        <button
+          type="button"
+          class="mp-fila-cabecera"
+          :aria-expanded="String(estaExpandido(h.id))"
+          :aria-controls="`mp-historial-${h.id}`"
+          @click="toggleExpandir(h.id)"
+        >
+          <span class="mp-check" :class="{ 'mp-check-tarde': h._dev.tarde }" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
           </span>
-        </div>
-        <svg class="mp-flecha" :class="{ 'rotada': estaExpandido(h.id) }" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <span class="mp-fila-texto">
+            <span class="mp-fila-titulo-grupo">
+              <span class="mp-fila-titulo">{{ nombreEquipo(h) }}</span>
+              <span v-if="h.equipoCodigoQr" class="mp-codigo">{{ h.equipoCodigoQr }}</span>
+            </span>
+            <span class="mp-fila-detalle">
+              Devuelto el {{ formatearFecha(h.fechaDevolucion) }} ·
+              <span class="mp-situacion" :class="{ 'mp-situacion-tarde': h._dev.tarde }">{{ h._dev.texto }}</span>
+            </span>
+          </span>
+          <svg class="mp-flecha" :class="{ 'rotada': estaExpandido(h.id) }" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+
+        <Transition name="desplegar">
+          <div v-if="estaExpandido(h.id)" :id="`mp-historial-${h.id}`" class="mp-detalles mp-detalles-fila">
+            <div class="mp-detalle-fila">
+              <span class="mp-etiqueta">Prestado el:</span>
+              <span class="mp-valor">{{ formatearFechaHora(h.fechaPrestamo) }}</span>
+            </div>
+            <div class="mp-detalle-fila">
+              <span class="mp-etiqueta">Fecha límite:</span>
+              <span class="mp-valor">{{ formatearFecha(h.fechaLimite) }}</span>
+            </div>
+            <div class="mp-detalle-fila">
+              <span class="mp-etiqueta">Devuelto el:</span>
+              <span class="mp-valor">{{ formatearFechaHora(h.fechaDevolucion) }}</span>
+            </div>
+            <div class="mp-detalle-fila">
+              <span class="mp-etiqueta">Entrega:</span>
+              <span class="mp-valor mp-situacion" :class="{ 'mp-situacion-tarde': h._dev.tarde }">{{ h._dev.texto }}</span>
+            </div>
+            <div v-if="h.observaciones" class="mp-detalle-fila">
+              <span class="mp-etiqueta">Observaciones:</span>
+              <span class="mp-valor">{{ h.observaciones }}</span>
+            </div>
+          </div>
+        </Transition>
       </div>
     </div>
   </section>
@@ -346,8 +391,16 @@ onMounted(cargarPrestamos)
 .mp-alerta-vencido { background: #fdecee; color: var(--mp-rojo); }
 
 /* Historial */
-.mp-fila { background: #fff; border: 1px solid var(--mp-linea); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; transition: background 0.2s; }
-.mp-fila:hover { background: #f8fafc; }
+.mp-fila { background: #fff; border: 1px solid var(--mp-linea); border-radius: 12px; overflow: hidden; transition: box-shadow 0.2s; }
+.mp-fila.mp-abierta { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.mp-fila-cabecera { width: 100%; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-align: left; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; transition: background 0.2s; }
+.mp-fila-cabecera:hover { background: #f8fafc; }
+.mp-fila-cabecera:focus-visible { outline: 3px solid var(--mp-azul); outline-offset: -3px; border-radius: 12px; }
+.mp-detalles-fila { margin: 0 16px 14px 62px; padding-top: 12px; }
+.mp-check.mp-check-tarde { background: #fff4d9; color: #a86f00; }
+.mp-situacion { font-weight: 600; color: #0b8a68; }
+.mp-situacion-tarde { color: #a86f00; }
+@media (max-width: 480px) { .mp-detalles-fila { margin-left: 16px; } }
 .mp-check { width: 32px; height: 32px; border-radius: 50%; background: #dcf5ee; color: #0b8a68; display: grid; place-items: center; flex-shrink: 0; }
 .mp-fila-texto { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
 .mp-fila-titulo-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

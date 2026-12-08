@@ -34,7 +34,7 @@ export async function api(ruta, { method = 'GET', body, formato = 'json' } = {})
       body: body === undefined ? undefined : esFormulario ? body : JSON.stringify(body),
     })
   } catch {
-    throw new ApiError('No se pudo conectar con la API. Revisa tu conexión.', 0)
+    throw new ApiError(mensajeSinRespuesta(), 0)
   }
 
   if (!respuesta.ok) {
@@ -66,6 +66,17 @@ async function mensajeDeError(respuesta) {
   }
   console.warn(`API ${respuesta.url} respondió ${respuesta.status} sin mensaje`)
   return mensajeGenerico(respuesta.status)
+}
+
+// La petición no obtuvo respuesta. Sin palabras técnicas ("API", "servidor"): el usuario solo necesita
+// saber si es su internet o si debe intentar más tarde.
+//   - Sin internet: lo ya consultado se muestra desde la caché; si llegó aquí es porque esa
+//     información todavía no estaba guardada en el celular.
+//   - Con internet: el sistema no respondió (por ejemplo, Render tarda en despertar tras estar inactivo).
+export function mensajeSinRespuesta() {
+  return navigator.onLine
+    ? 'No se pudo conectar con PrestQR. Revisa tu internet e intenta de nuevo en un momento.'
+    : 'Sin conexión a internet. Esta información todavía no está guardada en el celular; ábrela cuando tengas conexión.'
 }
 
 function mensajeGenerico(status) {

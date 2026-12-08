@@ -1210,3 +1210,44 @@ button.fila:disabled{
         max-width: min(100%, 60vh);
     }
 }
+
+/* ---------- Devoluciones guardadas sin conexión (D-A6) ---------- */
+.avisos-sincronizacion{
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px 0;
+}
+.aviso-pendientes,
+.aviso-rechazo{
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+.aviso-pendientes{
+    color: var(--naranja);
+    background-color: var(--naranja-fondo);
+}
+.aviso-rechazo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--rojo);
+    background-color: var(--rojo-fondo);
+}
+.aviso-rechazo .boton-transparente{
+    flex-shrink: 0;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--rojo);
+}
+.etiqueta.por-enviar{
+    color: var(--naranja);
+    background-color: var(--naranja-fondo);
+}
+@media (min-width: 1024px){
+    .avisos-sincronizacion{
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px 40px 0;
+    }
+}

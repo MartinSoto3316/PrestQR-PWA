@@ -81,7 +81,7 @@ function fecha(valor) {
 </script>
 
 <template>
-  <section class="pantalla pantalla-angosta">
+  <section class="pantalla pantalla-angosta pantalla-equipo">
     <header class="barra">
       <h1>
         <RouterLink :to="{ name: 'equipos' }" class="volver" aria-label="Volver"><AppIcono nombre="atras" /></RouterLink>
@@ -91,57 +91,62 @@ function fecha(valor) {
 
     <div v-if="error" class="mensaje error">{{ error }}</div>
     <div v-else-if="!equipo" class="mensaje">Cargando…</div>
-    <template v-else>
-      <EditorFoto
-        :ruta="`/equipos/${id}/foto`"
-        :version="equipo.fotoActualizadaEn"
-        camara
-        @cambio="(version) => (equipo.fotoActualizadaEn = version)"
-      />
+    <!-- En computadora: foto y QR a la izquierda; datos, acciones e historial a la derecha. -->
+    <div v-else class="detalle-dos-columnas">
+      <aside class="detalle-lateral">
+        <EditorFoto
+          :ruta="`/equipos/${id}/foto`"
+          :version="equipo.fotoActualizadaEn"
+          camara
+          @cambio="(version) => (equipo.fotoActualizadaEn = version)"
+        />
 
-      <div class="tarjeta qr-tarjeta">
-        <img v-if="qrUrl" :src="qrUrl" :alt="`Código QR de ${equipo.codigoQr}`" class="qr-imagen">
-        <strong>{{ equipo.codigoQr }}</strong>
-        <span class="qr-nombre">{{ equipo.nombre }}</span>
-        <span class="texto-suave qr-ayuda">Código para imprimir y pegar en el equipo</span>
-      </div>
-
-      <div class="acciones">
-        <button type="button" class="boton boton-secundario" :disabled="!qrUrl" @click="descargarQr">Descargar QR</button>
-        <button type="button" class="boton boton-secundario" :disabled="!qrUrl" @click="imprimirQr">Imprimir QR</button>
-      </div>
-
-      <div class="datos">
-        <div class="dato"><span>Nombre</span><strong>{{ equipo.nombre }}</strong></div>
-        <div class="dato"><span>Modelo</span><strong>{{ equipo.modelo ?? 'Sin modelo' }}</strong></div>
-        <div class="dato">
-          <span>Estado</span>
-          <span class="etiqueta" :class="equipo.estado">{{ equipo.estado === 'disponible' ? 'Disponible' : 'Prestado' }}</span>
+        <div class="tarjeta qr-tarjeta">
+          <img v-if="qrUrl" :src="qrUrl" :alt="`Código QR de ${equipo.codigoQr}`" class="qr-imagen">
+          <strong>{{ equipo.codigoQr }}</strong>
+          <span class="qr-nombre">{{ equipo.nombre }}</span>
+          <span class="texto-suave qr-ayuda">Código para imprimir y pegar en el equipo</span>
         </div>
-      </div>
 
-      <div class="acciones">
-        <RouterLink :to="{ name: 'equipo-editar', params: { id } }" class="boton boton-secundario">Editar</RouterLink>
-        <button type="button" class="boton boton-peligro" :disabled="eliminando" @click="eliminar">
-          {{ eliminando ? 'Eliminando…' : 'Eliminar' }}
-        </button>
-      </div>
+        <div class="acciones">
+          <button type="button" class="boton boton-secundario" :disabled="!qrUrl" @click="descargarQr">Descargar QR</button>
+          <button type="button" class="boton boton-secundario" :disabled="!qrUrl" @click="imprimirQr">Imprimir QR</button>
+        </div>
+      </aside>
 
-      <div class="titulo-seccion"><h2>Historial de préstamos</h2></div>
-      <div class="lista">
-        <div v-if="prestamos.length === 0" class="mensaje">Este equipo todavía no se ha prestado.</div>
-        <div v-for="p in prestamos" :key="p.id" class="fila">
-          <div class="fila-texto">
-            <strong>{{ p.alumnoNombre }}</strong>
-            <span>
-              Prestado {{ fecha(p.fechaPrestamo) }} · Límite {{ fecha(p.fechaLimite) }}
-              <template v-if="p.fechaDevolucion"> · Devuelto {{ fecha(p.fechaDevolucion) }}</template>
-            </span>
+      <div class="detalle-principal">
+        <div class="datos">
+          <div class="dato"><span>Nombre</span><strong>{{ equipo.nombre }}</strong></div>
+          <div class="dato"><span>Modelo</span><strong>{{ equipo.modelo ?? 'Sin modelo' }}</strong></div>
+          <div class="dato">
+            <span>Estado</span>
+            <span class="etiqueta" :class="equipo.estado">{{ equipo.estado === 'disponible' ? 'Disponible' : 'Prestado' }}</span>
           </div>
-          <span v-if="p.vencido" class="etiqueta vencido">Vencido</span>
-          <span v-else class="etiqueta" :class="p.estado">{{ p.estado === 'activo' ? 'Activo' : 'Devuelto' }}</span>
+        </div>
+
+        <div class="acciones">
+          <RouterLink :to="{ name: 'equipo-editar', params: { id } }" class="boton boton-secundario">Editar</RouterLink>
+          <button type="button" class="boton boton-peligro" :disabled="eliminando" @click="eliminar">
+            {{ eliminando ? 'Eliminando…' : 'Eliminar' }}
+          </button>
+        </div>
+
+        <div class="titulo-seccion"><h2>Historial de préstamos</h2></div>
+        <div class="lista">
+          <div v-if="prestamos.length === 0" class="mensaje">Este equipo todavía no se ha prestado.</div>
+          <div v-for="p in prestamos" :key="p.id" class="fila">
+            <div class="fila-texto">
+              <strong>{{ p.alumnoNombre }}</strong>
+              <span>
+                Prestado {{ fecha(p.fechaPrestamo) }} · Límite {{ fecha(p.fechaLimite) }}
+                <template v-if="p.fechaDevolucion"> · Devuelto {{ fecha(p.fechaDevolucion) }}</template>
+              </span>
+            </div>
+            <span v-if="p.vencido" class="etiqueta vencido">Vencido</span>
+            <span v-else class="etiqueta" :class="p.estado">{{ p.estado === 'activo' ? 'Activo' : 'Devuelto' }}</span>
+          </div>
         </div>
       </div>
-    </template>
+    </div>
   </section>
 </template>

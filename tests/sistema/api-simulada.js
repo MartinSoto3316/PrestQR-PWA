@@ -109,6 +109,9 @@ const rutas = [
     const texto = (query.get('buscar') ?? '').toLowerCase()
     return bd.alumnos.filter((a) => a.nombre.toLowerCase().includes(texto) || a.matricula.includes(texto))
   }],
+  ['GET', /^\/alumnos\/(\d+)$/, 'admin', ({ params: [id] }) => buscar(bd.alumnos, id, 'Alumno no encontrado.')],
+  ['GET', /^\/alumnos\/(\d+)\/prestamos$/, 'admin', ({ params: [id] }) =>
+    bd.prestamos.filter((p) => p.alumnoId === Number(id)).map(verPrestamo)],
 
   ['GET', /^\/prestamos$/, 'admin', ({ query }) => bd.prestamos.map(verPrestamo).filter((p) =>
     (!query.get('estado') || p.estado === query.get('estado')) &&

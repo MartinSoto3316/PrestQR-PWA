@@ -121,6 +121,32 @@ describe('alumnos', () => {
     expect(llamadas.at(-1).body).toEqual({ activo: false })
     expect(w.get('.perfil').text()).toContain('Cuenta desactivada')
   })
+
+  it('las opciones de la foto aparecen al tocarla y se cierran con Esc, fuera o al elegir', async () => {
+    simularApi({ 'GET /alumnos/3': jose, 'GET /alumnos/3/prestamos': [] })
+    const w = await abrirApp('/alumnos/3', 'admin')
+    const foto = w.get('button[aria-haspopup="menu"]')
+    const menu = () => w.get('[role="menu"]')
+    expect(menu().isVisible()).toBe(false)
+
+    await foto.trigger('click')
+    expect(menu().isVisible()).toBe(true)
+    expect(foto.attributes('aria-expanded')).toBe('true')
+    expect(menu().findAll('button').map((b) => b.text())).toEqual(['Tomar foto', 'Elegir de la galería'])
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await esperar()
+    expect(menu().isVisible()).toBe(false)
+
+    await foto.trigger('click')
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    await esperar()
+    expect(menu().isVisible()).toBe(false)
+
+    await foto.trigger('click')
+    await boton(w, 'Elegir de la galería').trigger('click')
+    expect(menu().isVisible()).toBe(false)
+  })
 })
 
 describe('préstamos', () => {

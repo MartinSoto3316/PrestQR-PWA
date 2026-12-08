@@ -1252,9 +1252,9 @@ button.fila:disabled{
     }
 }
 
-/* ---------- Pantallas de detalle en dos columnas (perfil y detalle del equipo) ----------
+/* ---------- Detalle del equipo en dos columnas ----------
    En celular y tablet los dos bloques van uno debajo del otro, igual que antes.
-   En computadora, la columna izquierda lleva la foto y el QR (o la tarjeta del usuario)
+   En computadora, la columna izquierda lleva la foto y el QR
    y la derecha los datos y las acciones con un ancho cómodo de leer. */
 .pantalla-equipo .detalle-principal{
     margin-top: 16px;
@@ -1271,45 +1271,6 @@ button.fila:disabled{
     }
     .detalle-principal > .titulo-seccion:first-child{
         margin-top: 0;
-    }
-
-    /* Perfil: tarjeta del usuario con sus datos uno debajo del otro */
-    .perfil-lateral{
-        padding: 28px 24px 12px;
-        background-color: var(--tarjeta);
-        border: 1px solid var(--borde);
-        border-radius: 16px;
-        box-shadow: var(--sombra);
-    }
-    .perfil-lateral .perfil{
-        margin-bottom: 20px;
-        text-align: center;
-    }
-    .perfil-lateral .datos{
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-    }
-    .perfil-lateral .dato{
-        flex-direction: column;
-        gap: 2px;
-        padding: 12px 0;
-        border: none;
-        border-top: 1px solid var(--borde);
-        border-radius: 0;
-        background: none;
-    }
-    .perfil-lateral .dato strong{
-        text-align: left;
-    }
-    .pantalla-perfil .detalle-principal{
-        max-width: 640px;
-    }
-    /* Botones del tamaño de su texto, no de 600 px */
-    .pantalla-perfil .detalle-principal > :is(.boton-suelto, .boton-peligro){
-        display: inline-flex;
-        width: auto;
-        padding: 12px 22px;
     }
 
     /* Detalle del equipo: foto y QR a lo ancho de su columna */

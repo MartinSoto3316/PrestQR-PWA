@@ -126,10 +126,15 @@ const rutas = [
     bd.prestamos.push(prestamo)
     return verPrestamo(prestamo)
   }],
-  ['POST', /^\/prestamos\/(\d+)\/devolucion$/, 'admin', ({ params: [id] }) => {
+  ['POST', /^\/prestamos\/(\d+)\/devolucion$/, 'admin', ({ params: [id], body }) => {
     const prestamo = buscar(bd.prestamos, id, 'Préstamo no encontrado.')
     if (prestamo.estado !== 'activo') throw new ErrorApi(409, 'El préstamo ya fue devuelto.')
-    Object.assign(prestamo, { estado: 'completado', fechaDevolucion: new Date().toISOString() })
+    // Igual que la API: la hora que manda la app (devolución hecha sin conexión), acotada entre
+    // la fecha del préstamo y ahora. Sin cuerpo, la hora del servidor.
+    const ahora = Date.now()
+    const enviada = body?.fechaDevolucion ? new Date(body.fechaDevolucion).getTime() : ahora
+    const fecha = Math.max(new Date(prestamo.fechaPrestamo).getTime(), Math.min(enviada, ahora))
+    Object.assign(prestamo, { estado: 'completado', fechaDevolucion: new Date(fecha).toISOString() })
     return verPrestamo(prestamo)
   }],
 

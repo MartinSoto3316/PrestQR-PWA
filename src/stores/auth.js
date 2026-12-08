@@ -4,6 +4,7 @@ import { api } from '@/services/api'
 import { cancelarPushAlCerrarSesion } from '@/composables/usePush'
 import { limpiarNotificaciones } from '@/composables/useNotificaciones'
 import { limpiarFotos } from '@/composables/useFoto'
+import { limpiarPrestamosActivos } from '@/composables/useDevolucionesPendientes'
 
 const CLAVE = 'prestqr.sesion'
 
@@ -55,6 +56,9 @@ export const useAuthStore = defineStore('auth', () => {
       localStorage.removeItem(CLAVE)
       limpiarNotificaciones()
       limpiarFotos()
+      // La copia de préstamos activos se borra; las devoluciones pendientes NO: son entregas reales
+      // y las enviará el siguiente administrador que inicie sesión en este celular.
+      limpiarPrestamosActivos()
       // Borra las respuestas de la API guardadas para que el siguiente usuario no vea datos ajenos.
       if ('caches' in window) await caches.delete('api')
     } finally {

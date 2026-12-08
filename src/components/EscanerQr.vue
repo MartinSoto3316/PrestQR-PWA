@@ -4,6 +4,7 @@
 // La cámara se apaga sola cuando el componente se desmonta (al mostrar el resultado o al salir de la pantalla).
 import { ref } from 'vue'
 import { QrcodeStream } from 'vue-qrcode-reader'
+import { avisarLectura } from '@/utils/avisoLectura'
 
 const emit = defineEmits(['codigo'])
 
@@ -24,6 +25,8 @@ function alDetectar(codigos) {
   if (!texto || pausado.value) return
   // Se pausa al primer código para que un mismo QR no se procese dos veces.
   pausado.value = true
+  // Ding y vibración: confirma la lectura sin tener que mirar la pantalla. Al escribir el código a mano no suena.
+  avisarLectura()
   emit('codigo', texto)
 }
 

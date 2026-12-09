@@ -1,0 +1,21 @@
+# Release: npx playwright test (build de producción en dist-pruebas, Chromium 360 px)  (2026-12-08 22:33, commit eb4cf5f)
+[WebServer] 
+[WebServer]  WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+[WebServer] 
+
+Running 12 tests using 1 worker
+
+  ✓   1 tests\sistema\camara.spec.js:38:1 › lee un QR con la cámara sin tocar ningún botón y después la apaga (CA-02, CA-03, CA-07) (2.8s)
+  ✓   2 tests\sistema\flujos.spec.js:3:1 › préstamo y devolución completos, vistos por el administrador y por el alumno (1.8s)
+  ✓   3 tests\sistema\flujos.spec.js:40:1 › dos celulares no pueden devolver el mismo préstamo (CA-16) (815ms)
+  ✓   4 tests\sistema\flujos.spec.js:54:1 › alta de un equipo: genera su QR y aparece en la lista (786ms)
+  ✓   5 tests\sistema\flujos.spec.js:71:1 › la sesión sobrevive a recargar y se borra al salir (573ms)
+  ✓   6 tests\sistema\flujos.spec.js:81:1 › con datos incorrectos no entra (352ms)
+  ✓   7 tests\sistema\flujos.spec.js:87:1 › un alumno no puede abrir pantallas del administrador (CA-28) (385ms)
+  ✓   8 tests\sistema\flujos.spec.js:94:1 › a 360 px ninguna pantalla se desplaza en horizontal (CA-19) (988ms)
+  ✓   9 tests\sistema\pwa.spec.js:9:1 › el manifest permite instalar la app y sus íconos existen (CA-24) (285ms)
+  ✓  10 tests\sistema\pwa.spec.js:21:1 › sin conexión abre y muestra lo ya consultado (CA-22) (731ms)
+  ✓  11 tests\sistema\pwa.spec.js:41:1 › sin conexión la devolución se guarda con su hora y se envía al volver la red (D-A6) (2.6s)
+  ✓  12 tests\sistema\pwa.spec.js:81:1 › al cerrar sesión se borran los datos guardados para el siguiente usuario (798ms)
+
+  12 passed (19.9s)

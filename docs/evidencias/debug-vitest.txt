@@ -1,0 +1,202 @@
+# Debug: npx vitest run --coverage --reporter=verbose  (2026-12-08 22:32, Node v24.20.0, commit eb4cf5f)
+
+ RUN  v5.1.2 D:/PWA/PrestQR-PWA
+      Coverage enabled with v8
+
+ ✓ |unitarias| tests/unitarias/avisoLectura.test.js > avisarLectura > hace un ding de dos notas que suben y vibra 100 ms 72ms
+ ✓ |unitarias| tests/unitarias/avisoLectura.test.js > avisarLectura > reutiliza el mismo AudioContext en cada lectura 3ms
+ ✓ |unitarias| tests/unitarias/avisoLectura.test.js > avisarLectura > no falla si el dispositivo no tiene audio ni vibración (por ejemplo, iPhone) 2ms
+ ✓ |unitarias| tests/unitarias/avisoLectura.test.js > avisarLectura > no falla si el navegador bloquea el audio 1ms
+ ✓ |unitarias| tests/unitarias/texto.test.js > iniciales > de 'Rodrigo Pérez López' son "RP" 3ms
+ ✓ |unitarias| tests/unitarias/texto.test.js > iniciales > de '  maría   lópez ' son "ML" 0ms
+ ✓ |unitarias| tests/unitarias/texto.test.js > iniciales > de 'Ana' son "A" 0ms
+ ✓ |unitarias| tests/unitarias/texto.test.js > iniciales > de '' son "" 0ms
+ ✓ |unitarias| tests/unitarias/texto.test.js > iniciales > de undefined son "" 0ms
+ ✓ |unitarias| tests/unitarias/texto.test.js > normalizar > quita acentos y mayúsculas 0ms
+ ✓ |unitarias| tests/unitarias/texto.test.js > normalizar > acepta un valor sin definir 0ms
+stderr | tests/unitarias/api.test.js > 401 > con sesión, la cierra y vuelve al login
+API  respondió 401 sin mensaje
+
+ ✓ |unitarias| tests/unitarias/fechas.test.js > hoyHermosillo > sigue en el día anterior cuando en UTC ya es el siguiente 9ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > hoyHermosillo > cambia de día a la medianoche de Hermosillo 1ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > sumarDias > 2026-12-02 + 7 días = 2026-12-09 1ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > sumarDias > 2026-12-28 + 7 días = 2027-01-04 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > sumarDias > 2028-02-28 + 1 días = 2028-02-29 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > sumarDias > 2026-03-01 + -1 días = 2026-02-28 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > sumarDias > 2026-12-02 + 0 días = 2026-12-02 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > diasEntre > de 2026-12-02 a 2026-12-05 hay 3 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > diasEntre > de 2026-12-05 a 2026-12-02 hay -3 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > diasEntre > de 2026-12-02 a 2026-12-02 hay 0 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > diasEntre > de 2026-12-31 a 2027-01-01 hay 1 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > formatearFecha > lee la fecha límite (sin hora) tal cual, sin correr un día 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > formatearFecha > convierte una fecha con hora a la zona de Hermosillo 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > formatearFecha > devuelve texto vacío con null 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > formatearFecha > devuelve texto vacío con undefined 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > formatearFecha > devuelve texto vacío con '' 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > formatearFechaHora > incluye la hora de Hermosillo 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > formatearFechaHora > no inventa una hora si el valor solo tiene fecha 0ms
+ ✓ |unitarias| tests/unitarias/fechas.test.js > formatearFechaHora > devuelve texto vacío si no hay valor 0ms
+ ✓ |unitarias| tests/unitarias/api.test.js > petición > usa GET sin token ni cuerpo por defecto 8ms
+ ✓ |unitarias| tests/unitarias/api.test.js > petición > agrega el token JWT y serializa el cuerpo 1ms
+ ✓ |unitarias| tests/unitarias/api.test.js > petición > devuelve null cuando la API responde 204 0ms
+ ✓ |unitarias| tests/unitarias/api.test.js > errores > el mensaje sale de detail 2ms
+ ✓ |unitarias| tests/unitarias/api.test.js > errores > el mensaje sale de el primer error de validación 1ms
+ ✓ |unitarias| tests/unitarias/api.test.js > errores > mensaje genérico: solo title 1ms
+ ✓ |unitarias| tests/unitarias/api.test.js > errores > mensaje genérico: cuerpo vacío 1ms
+ ✓ |unitarias| tests/unitarias/api.test.js > errores > mensaje genérico: 403 1ms
+ ✓ |unitarias| tests/unitarias/api.test.js > errores > mensaje genérico: 500 1ms
+ ✓ |unitarias| tests/unitarias/api.test.js > errores > soporta respuestas que no son JSON 1ms
+ ✓ |unitarias| tests/unitarias/api.test.js > errores > si no hay respuesta lanza ApiError con status 0 y un mensaje sin términos técnicos 1ms
+ ✓ |unitarias| tests/unitarias/api.test.js > errores > sin internet explica que esa información no está guardada en el celular 1ms
+ ✓ |unitarias| tests/unitarias/api.test.js > 401 > con sesión, la cierra y vuelve al login 3ms
+ ✓ |unitarias| tests/unitarias/api.test.js > 401 > sin sesión (contraseña incorrecta) solo informa el error 3ms
+ ✓ |unitarias| tests/unitarias/useNotificaciones.test.js > carga la lista y cuenta las no leídas 5ms
+ ✓ |unitarias| tests/unitarias/useNotificaciones.test.js > si falla, conserva la lista anterior e informa el error 2ms
+ ✓ |unitarias| tests/unitarias/useNotificaciones.test.js > marcarLeidas avisa a la API pero sigue resaltándolas hasta salir 2ms
+ ✓ |unitarias| tests/unitarias/useNotificaciones.test.js > marcarLeidas no llama a la API si no hay nuevas 0ms
+ ✓ |unitarias| tests/unitarias/useNotificaciones.test.js > limpiarNotificaciones vacía la lista para el siguiente usuario 0ms
+ ✓ |unitarias| tests/unitarias/useToast.test.js > muestra el aviso y lo quita a los 2.5 s 7ms
+ ✓ |unitarias| tests/unitarias/useToast.test.js > un aviso nuevo reemplaza al anterior y reinicia el tiempo 1ms
+ ✓ |unitarias| tests/unitarias/useToast.test.js > el estado es compartido entre componentes 0ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > revisar > no-soportado si no hay service worker registrado 4ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > revisar > bloqueado si el usuario negó el permiso 0ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > revisar > sin-servidor si la API no tiene clave VAPID 0ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > revisar > inactivo si todavía no está suscrito 0ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > revisar > activo si ya estaba suscrito, y lo vuelve a registrar en la API 2ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > activar > suscribe el celular con la clave convertida a bytes 1ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > activar > reemplaza una suscripción vieja hecha con otra clave 1ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > activar > explica qué hacer si se niega el permiso 2ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > desactivar da de baja el navegador aunque la API no responda 1ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > cancelarPushAlCerrarSesion > avisa a la API y cancela la suscripción 1ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > cancelarPushAlCerrarSesion > no espera más de 3 s si la API está dormida 3ms
+ ✓ |unitarias| tests/unitarias/usePush.test.js > cancelarPushAlCerrarSesion > nunca impide cerrar sesión 1ms
+ ✓ |unitarias| tests/unitarias/auth.test.js > sesión guardada > sin nada guardado no hay sesión 7ms
+ ✓ |unitarias| tests/unitarias/auth.test.js > sesión guardada > se recupera al volver a abrir la app 1ms
+ ✓ |unitarias| tests/unitarias/auth.test.js > sesión guardada > un token vencido no cuenta como sesión 0ms
+ ✓ |unitarias| tests/unitarias/auth.test.js > iniciarSesion > guarda el token y el usuario 2ms
+ ✓ |unitarias| tests/unitarias/auth.test.js > iniciarSesion > si la API la rechaza, no guarda nada 2ms
+ ✓ |unitarias| tests/unitarias/auth.test.js > cerrarSesion > borra sesión, notificaciones y la caché de la API 1ms
+ ✓ |unitarias| tests/unitarias/auth.test.js > cerrarSesion > da de baja el push del alumno mientras el token sigue vigente 0ms
+ ✓ |unitarias| tests/unitarias/auth.test.js > cerrarSesion > dos cierres simultáneos solo se procesan una vez 0ms
+ ✓ |unitarias| tests/unitarias/FilaPrestamo.test.js > un préstamo activo muestra la fecha límite y enlaza a su detalle 22ms
+ ✓ |unitarias| tests/unitarias/FilaPrestamo.test.js > un préstamo vencido se etiqueta como vencido 1ms
+ ✓ |unitarias| tests/unitarias/FilaPrestamo.test.js > un préstamo devuelto muestra la fecha de devolución 1ms
+ ✓ |unitarias| tests/unitarias/FilaPrestamo.test.js > sinAlumno muestra el equipo en lugar del nombre 1ms
+ ✓ |unitarias| tests/unitarias/EscanerQr.test.js > emite el código leído, sin espacios y en mayúsculas 28ms
+ ✓ |unitarias| tests/unitarias/EscanerQr.test.js > no procesa dos veces el mismo QR y pausa la cámara 3ms
+ ✓ |unitarias| tests/unitarias/EscanerQr.test.js > ignora lecturas vacías 2ms
+ ✓ |unitarias| tests/unitarias/EscanerQr.test.js > permite escribir el código a mano 6ms
+ ✓ |unitarias| tests/unitarias/EscanerQr.test.js > con NotAllowedError explica el problema y deja la captura manual 5ms
+ ✓ |unitarias| tests/unitarias/EscanerQr.test.js > con NotFoundError explica el problema y deja la captura manual 2ms
+ ✓ |unitarias| tests/unitarias/EscanerQr.test.js > con OtroError explica el problema y deja la captura manual 2ms
+ ✓ |integracion| tests/integracion/administrador.test.js > equipos > filtra por estado y por nombre o código 103ms
+ ✓ |integracion| tests/integracion/alumno.test.js > mis préstamos > resume y describe el plazo de cada préstamo 188ms
+ ✓ |integracion| tests/integracion/sesion.test.js > inicio de sesión > el administrador entra al dashboard y ve su menú 223ms
+ ✓ |integracion| tests/integracion/sesion.test.js > inicio de sesión > el alumno entra a sus préstamos y no ve Escanear 58ms
+ ✓ |integracion| tests/integracion/sesion.test.js > inicio de sesión > el menú muestra con qué usuario se está conectado y lleva a su perfil 17ms
+ ✓ |integracion| tests/integracion/sesion.test.js > inicio de sesión > con contraseña incorrecta muestra el mensaje de la API y se queda en el login 11ms
+ ✓ |integracion| tests/integracion/sesion.test.js > protección de rutas > sin sesión, /escanear lleva al login 4ms
+ ✓ |integracion| tests/integracion/sesion.test.js > protección de rutas > sin sesión, /equipos lleva al login 3ms
+ ✓ |integracion| tests/integracion/sesion.test.js > protección de rutas > sin sesión, /mis-prestamos lleva al login 3ms
+ ✓ |integracion| tests/integracion/alumno.test.js > mis préstamos > filtra por vencer, vencidos y por texto 35ms
+ ✓ |integracion| tests/integracion/alumno.test.js > mis préstamos > el historial dice si se devolvió a tiempo y al abrirlo muestra las fechas 30ms
+ ✓ |integracion| tests/integracion/sesion.test.js > protección de rutas > sin sesión, /ruta-que-no-existe lleva al login 4ms
+ ✓ |integracion| tests/integracion/sesion.test.js > protección de rutas > un alumno que abre /escanear vuelve a sus préstamos (CA-28) 10ms
+ ✓ |integracion| tests/integracion/sesion.test.js > protección de rutas > un alumno que abre /dashboard vuelve a sus préstamos (CA-28) 8ms
+ ✓ |integracion| tests/integracion/sesion.test.js > protección de rutas > un alumno que abre /alumnos/1 vuelve a sus préstamos (CA-28) 7ms
+ ✓ |integracion| tests/integracion/sesion.test.js > protección de rutas > un alumno que abre /login vuelve a sus préstamos (CA-28) 9ms
+ ✓ |integracion| tests/integracion/sesion.test.js > protección de rutas > un administrador no entra a las pantallas del alumno 16ms
+ ✓ |integracion| tests/integracion/sesion.test.js > fin de la sesión > si el token ya no es válido (401) se borra la sesión y vuelve al login 27ms
+ ✓ |integracion| tests/integracion/alumno.test.js > equipos (catálogo) > cuenta y filtra disponibles y prestados 79ms
+ ✓ |integracion| tests/integracion/alumno.test.js > equipos (catálogo) > al tocar un equipo abre su ficha 10ms
+ ✓ |integracion| tests/integracion/sesion.test.js > fin de la sesión > cerrar sesión desde el dashboard 70ms
+ ✓ |integracion| tests/integracion/escanear.test.js > préstamo > escanear → elegir alumno → registrar → listo para el siguiente equipo 422ms
+ ✓ |integracion| tests/integracion/escanear.test.js > préstamo > no busca en cada tecla ni deja elegir cuentas desactivadas 20ms
+ ✓ |integracion| tests/integracion/escanear.test.js > préstamo > no permite una fecha límite anterior a hoy (R5) 16ms
+ ✓ |integracion| tests/integracion/escanear.test.js > préstamo > si otro celular lo prestó antes (409) muestra el mensaje y conserva el formulario (CA-13) 21ms
+ ✓ |integracion| tests/integracion/escanear.test.js > devolución > muestra el préstamo activo y registra la devolución una sola vez 12ms
+ ✓ |integracion| tests/integracion/escanear.test.js > devolución > si ya se había devuelto desde otro celular (409) muestra el mensaje (CA-16) 10ms
+ ✓ |integracion| tests/integracion/escanear.test.js > devolución > sin conexión se guarda con la hora real y se envía al volver la red (CA-22, D-A6) 14ms
+ ✓ |integracion| tests/integracion/escanear.test.js > devolución > sin red encuentra el préstamo en la copia guardada al abrir Escanear 9ms
+ ✓ |integracion| tests/integracion/escanear.test.js > devolución > sin red, un equipo que no aparece como prestado explica que prestar necesita conexión 8ms
+ ✓ |integracion| tests/integracion/escanear.test.js > devolución > con mala señal (la petición no llega) también se guarda para después 10ms
+ ✓ |integracion| tests/integracion/escanear.test.js > sincronización de devoluciones guardadas > al abrir la app se envían; un 409 (ya devuelta) cuenta como enviada 7ms
+ ✓ |integracion| tests/integracion/escanear.test.js > sincronización de devoluciones guardadas > si el servidor la rechaza queda a la vista hasta que el administrador la revisa 7ms
+ ✓ |integracion| tests/integracion/escanear.test.js > sincronización de devoluciones guardadas > si el servidor no responde se conserva para reintentar 6ms
+ ✓ |integracion| tests/integracion/escanear.test.js > un código inexistente muestra el error y permite escanear otro (CA-06) 15ms
+ ✓ |integracion| tests/integracion/alumno.test.js > las notificaciones nuevas aparecen en el globo y se marcan como leídas al abrirlas 193ms
+ ✓ |integracion| tests/integracion/alumno.test.js > perfil > actualiza los datos con /auth/me y cierra sesión al confirmar 207ms
+ ✓ |integracion| tests/integracion/alumno.test.js > perfil > si la API falla conserva los datos guardados en la sesión 10ms
+ ✓ |integracion| tests/integracion/administrador.test.js > equipos > el alta valida el código y lleva al detalle con su QR 568ms
+ ✓ |integracion| tests/integracion/administrador.test.js > equipos > no elimina si se cancela, y muestra el 409 si tiene préstamos 249ms
+ ✓ |integracion| tests/integracion/administrador.test.js > alumnos > busca sin importar acentos y filtra las cuentas desactivadas 63ms
+ ✓ |integracion| tests/integracion/administrador.test.js > alumnos > el alta exige correo válido y contraseña de 8 caracteres 204ms
+ ✓ |integracion| tests/integracion/administrador.test.js > alumnos > desactiva la cuenta desde el detalle 13ms
+ ✓ |integracion| tests/integracion/administrador.test.js > alumnos > las opciones de la foto aparecen al tocarla y se cierran con Esc, fuera o al elegir 18ms
+ ✓ |integracion| tests/integracion/administrador.test.js > préstamos > cada filtro consulta a la API y queda en la URL 45ms
+ ✓ |integracion| tests/integracion/administrador.test.js > préstamos > descarta la respuesta de un filtro anterior que llega tarde 9ms
+ ✓ |integracion| tests/integracion/administrador.test.js > préstamos > devuelto el 2026-11-09T06:00:00Z: "Devuelto a tiempo" 50ms
+ ✓ |integracion| tests/integracion/administrador.test.js > préstamos > devuelto el 2026-11-10T18:00:00Z: "Devuelto con 2 días de retraso" 8ms
+ ✓ |integracion| tests/integracion/administrador.test.js > dashboard > muestra los totales de la API 25ms
+ ✓ |integracion| tests/integracion/administrador.test.js > dashboard > si falla, permite reintentar 21ms
+
+ Test Files  14 passed (14)
+      Tests  133 passed (133)
+   Start at  22:32:06
+   Duration  3.87s (environment 63%, tests 13%, import 13%, transform 8%, worker 3%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   82.98 |    74.56 |   80.23 |   83.92 |                   
+ src               |   89.74 |    76.19 |   81.81 |   93.75 |                   
+  App.vue          |   89.74 |    76.19 |   81.81 |   93.75 | 21,36             
+ src/components    |   73.31 |    69.01 |   67.16 |   74.42 |                   
+  ...rPassword.vue |   43.24 |      8.1 |       0 |   45.71 | ...57,65,76-84,92 
+  ...icaciones.vue |   55.55 |    42.85 |      50 |      50 | 25-37             
+  EditorFoto.vue   |      55 |    70.12 |   77.77 |   53.62 | 87-131,172        
+  EscanerQr.vue    |   91.66 |    86.95 |   85.71 |   95.23 | 61                
+  ...oPrestamo.vue |   91.17 |    84.31 |      75 |   95.08 | 52,96,116         
+  FotoApi.vue      |   66.66 |    33.33 |     100 |   66.66 | 19-22             
+  ...nInferior.vue |      92 |    86.36 |    87.5 |   95.23 | 34                
+ src/composables   |   89.62 |    78.18 |    84.5 |   92.94 |                   
+  ...Pendientes.js |   91.95 |    84.61 |   90.32 |   96.96 | 31,68             
+  useFoto.js       |   29.41 |    30.76 |      25 |   33.33 | 14-29,35          
+  usePush.js       |   95.71 |    83.33 |    87.5 |   96.72 | 88-89             
+ src/router        |   91.66 |      100 |   86.36 |   91.17 |                   
+  index.js         |   91.66 |      100 |   86.36 |   91.17 | 14,20,27          
+ src/services      |     100 |    95.34 |     100 |     100 |                   
+  api.js           |     100 |    95.34 |     100 |     100 | 34,52             
+ src/stores        |   97.36 |      100 |    87.5 |   96.96 |                   
+  auth.js          |   97.36 |      100 |    87.5 |   96.96 | 51                
+ src/utils         |    57.6 |    53.12 |      60 |   56.62 |                   
+  avisoLectura.js  |   96.42 |    83.33 |      75 |     100 | 40                
+  imagenes.js      |   11.62 |        0 |       0 |   12.19 | 15-81             
+ src/views         |   77.19 |    77.77 |    62.5 |   78.43 |                   
+  ...ienteView.vue |       0 |        0 |       0 |       0 | 7-26              
+  PerfilView.vue   |    86.2 |    73.91 |      50 |      88 | 33-34,50          
+ src/views/admin   |   85.57 |    76.32 |   85.51 |   86.39 |                   
+  ...talleView.vue |   71.62 |    61.19 |   55.55 |   71.87 | ...45,154-162,169 
+  ...larioView.vue |   76.66 |    80.32 |      75 |   75.47 | ...,72,80,137,152 
+  AlumnosView.vue  |   96.96 |    84.21 |     100 |   96.77 | 28                
+  ...boardView.vue |      98 |    84.94 |     100 |     100 | ...24-141,188-198 
+  ...talleView.vue |   80.32 |    84.61 |      70 |    80.7 | ...2-55,64-65,101 
+  ...larioView.vue |   70.37 |    74.46 |   81.81 |   67.34 | ...7-62,70,98,123 
+  EquiposView.vue  |     100 |       95 |     100 |     100 | 72                
+  EscanearView.vue |   95.23 |     92.5 |     100 |     100 | 53,58,106         
+  ...talleView.vue |   72.72 |    54.71 |   71.42 |   78.94 | 20,33-42,99       
+  ...tamosView.vue |   88.63 |    67.64 |   83.33 |   88.88 | 39,52-53,74       
+ src/views/alumno  |    86.3 |    68.68 |   80.95 |   87.32 |                   
+  AyudaView.vue    |       0 |        0 |       0 |       0 | 6-75              
+  ...lumnoView.vue |   88.67 |    72.72 |      80 |   89.13 | 25,55-59,76,121   
+  ...tamosView.vue |   92.61 |     72.5 |   90.62 |   93.98 | ...,77-78,146,212 
+  ...ionesView.vue |      92 |       70 |     100 |   95.23 | 19                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 82.98% ( 1366/1646 )
+Branches     : 74.56% ( 891/1195 )
+Functions    : 80.23% ( 337/420 )
+Lines        : 83.92% ( 1201/1431 )
+================================================================================

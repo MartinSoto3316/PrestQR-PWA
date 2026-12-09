@@ -1,0 +1,9 @@
+# Debug: prueba temporal para SEG-21 y SEG-22 (2026-12-08, commit eb4cf5f)
+# Ninguna prueba del repositorio cubre estos dos comportamientos, así que se escribió una prueba
+# en tests/unitarias/zz-verificacion-temporal.test.js, se ejecutó con Vitest y se borró.
+# Si se quiere conservar, el contenido está descrito en VERIFICATION.md (INC-08).
+
+ ✓ |unitarias| tests/unitarias/zz-verificacion-temporal.test.js > SEG-21 al cerrar sesión se borra la copia de préstamos activos y se conserva la cola 5ms
+ ✓ |unitarias| tests/unitarias/zz-verificacion-temporal.test.js > SEG-22 con sesión de alumno la cola no se envía a la API 2ms
+ ✓ |unitarias| tests/unitarias/zz-verificacion-temporal.test.js > SEG-22 con sesión de administrador la cola sí se envía, con la hora guardada 2ms
+      Tests  3 passed (3)

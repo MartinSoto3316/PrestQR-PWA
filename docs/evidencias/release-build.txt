@@ -1,0 +1,78 @@
+# Release: npm run build  (2026-12-08 22:32, commit eb4cf5f)
+
+> prestqr-pwa@0.0.0 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 102 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/registerSW.js                              0.13 kB
+dist/manifest.webmanifest                       0.45 kB
+dist/index.html                                 4.39 kB │ gzip:  1.25 kB
+dist/assets/AvatarFoto-DeH09bW6.css             0.04 kB │ gzip:  0.06 kB
+dist/assets/EquiposAlumnoView-DyUqPdvT.css      1.49 kB │ gzip:  0.59 kB
+dist/assets/AyudaView-3nxrrKMS.css              2.30 kB │ gzip:  0.79 kB
+dist/assets/EditorFoto-DnIhboP6.css             2.41 kB │ gzip:  0.80 kB
+dist/assets/DashboardView-HKzMlxHG.css          5.66 kB │ gzip:  1.59 kB
+dist/assets/MisPrestamosView-pmPX2NW4.css       7.18 kB │ gzip:  1.76 kB
+dist/assets/index-B0mivB36.css                 18.32 kB │ gzip:  4.38 kB
+dist/assets/useConexion-DExVEVPF.js             0.33 kB │ gzip:  0.21 kB
+dist/assets/AvatarFoto-BbWQkZYG.js              0.63 kB │ gzip:  0.40 kB
+dist/assets/FilaPrestamo-Phb6c15p.js            1.13 kB │ gzip:  0.58 kB
+dist/assets/LoginView-BkWIu026.js               1.52 kB │ gzip:  0.86 kB
+dist/assets/ControlNotificaciones-7vUfCJCb.js   1.70 kB │ gzip:  1.02 kB
+dist/assets/NotificacionesView-d1ouzQ_6.js      1.81 kB │ gzip:  1.01 kB
+dist/assets/EquiposView-DFv72lTU.js             2.51 kB │ gzip:  1.29 kB
+dist/assets/AlumnosView-CuagMBKD.js             2.57 kB │ gzip:  1.33 kB
+dist/assets/PrestamosView-B4N1tjam.js           2.60 kB │ gzip:  1.32 kB
+dist/assets/EquipoFormularioView-BTPhOtWi.js    3.18 kB │ gzip:  1.57 kB
+dist/assets/AyudaView-CU9yOn31.js               3.29 kB │ gzip:  1.70 kB
+dist/assets/PrestamoDetalleView-DQyt9E0b.js     3.30 kB │ gzip:  1.50 kB
+dist/assets/EquiposAlumnoView-D70Yx0jj.js       3.87 kB │ gzip:  1.77 kB
+dist/assets/AlumnoFormularioView-CJ7OaT8b.js    3.89 kB │ gzip:  1.78 kB
+dist/assets/PerfilView-CBz-KVA4.js              4.68 kB │ gzip:  2.09 kB
+dist/assets/AlumnoDetalleView-BKSozDIH.js       5.06 kB │ gzip:  2.25 kB
+dist/assets/EditorFoto-CditUq1f.js              5.62 kB │ gzip:  2.54 kB
+dist/assets/MisPrestamosView--22OPQRw.js        9.48 kB │ gzip:  3.46 kB
+dist/assets/DashboardView-CGTygVu-.js           9.70 kB │ gzip:  3.97 kB
+dist/assets/EquipoDetalleView-_ASxalPE.js      28.30 kB │ gzip: 10.99 kB
+dist/assets/useApi-SF8tY_yo-CrcbJU1u.js        64.00 kB │ gzip: 25.04 kB
+dist/assets/index-pUu4gTrq.js                  67.98 kB │ gzip: 26.22 kB
+dist/assets/EscanearView-CnGg4-Si.js           80.75 kB │ gzip: 26.82 kB
+
+✓ built in 1.61s
+
+PWA v2.0.0
+Building src/sw.js service worker ("es" format)...
+vite v8.3.8 building client environment for production...
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+transforming...
+✓ 80 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/sw.mjs  18.12 kB │ gzip: 6.08 kB
+
+✓ built in 545ms
+
+PWA v2.0.0
+mode      injectManifest
+format:   es
+precache  41 entries (387.37 KiB)
+files generated
+  dist/sw.js
+
+# Archivos de la PWA en dist/:
+apple-touch-icon.png
+assets
+icon-192.png
+icon-512.png
+icon-maskable-512.png
+index.html
+manifest.webmanifest
+qr-code.png
+registerSW.js
+sw.js

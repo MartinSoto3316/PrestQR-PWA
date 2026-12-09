@@ -1,0 +1,32 @@
+# Release: comprobaciones contra la app y la API publicadas en Render (2026-12-08, código local en eb4cf5f)
+# Herramienta: curl. Sin credenciales reales: solo peticiones anónimas o con datos inventados.
+
+GET  https://prestqr-pwa.onrender.com/                      -> 200
+GET  https://prestqr-pwa.onrender.com/manifest.webmanifest  -> 200
+GET  http://prestqr-pwa.onrender.com/  (HTTP plano)         -> 301 a https://prestqr-pwa.onrender.com/
+Cabeceras de la PWA: strict-transport-security: max-age=315360000; includeSubdomains; preload
+                     x-content-type-options: nosniff
+                     (no envía Content-Security-Policy, X-Frame-Options, Referrer-Policy ni Permissions-Policy)
+El JavaScript publicado contiene "devolucionesPendientes": la versión publicada ya incluye las devoluciones sin conexión.
+
+GET  /api/equipos (sin token)                         -> 401
+GET  /api/mis-prestamos (sin token)                   -> 401
+GET  /api/prestamos (sin token)                       -> 401
+GET  /api/catalogo (sin token)                        -> 401
+POST /api/prestamos/1/devolucion con fechaDevolucion (sin token) -> 401
+GET  /api/equipos (Authorization: Bearer abc.def.ghi) -> 401
+POST /api/recordatorios (sin X-Clave-Cron)            -> 401
+GET  /swagger/index.html                              -> 404 (Swagger no expuesto en producción)
+
+POST /api/auth/login {"email":"noexiste@prueba.test","password":"incorrecta123"}
+     -> 401 {"title":"No autorizado","status":401,"detail":"Email o contraseña incorrectos."}
+POST /api/auth/login {"password":"x"}  (sin email)
+     -> 400 {"errors":{"Email":["El email es obligatorio.","El email no es válido."]}}
+
+CORS (preflight OPTIONS /api/equipos)
+     Origin: https://prestqr-pwa.onrender.com -> 204, access-control-allow-origin: https://prestqr-pwa.onrender.com
+     Origin: https://sitio-ajeno.example      -> 204, SIN access-control-allow-origin (el navegador bloquea)
+
+Decodificador QR: GET https://fastly.jsdelivr.net/npm/zxing-wasm@1.1.3/dist/reader/zxing_reader.wasm -> 200 (952016 bytes)
+
+npm audit --omit=dev: 1 vulnerabilidad moderada en terser 5.0.0-5.51.2 (GHSA-6jpm-p5cq-9q44); se corrige con npm audit fix.

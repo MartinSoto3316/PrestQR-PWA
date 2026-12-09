@@ -53,12 +53,15 @@ async function salir() {
       </h1>
     </header>
 
+    <!-- Mismo diseño que el detalle del alumno: foto y nombre al centro, datos en tarjetas
+         y las acciones a lo ancho de la columna. -->
     <div class="perfil">
       <EditorFoto
         forma="circulo"
         ruta="/auth/foto"
         :nombre="usuario?.nombre"
         :version="usuario?.fotoActualizadaEn ?? null"
+        menu-al-tocar
         @cambio="cambiarFoto"
       />
       <strong>{{ usuario?.nombre }}</strong>
@@ -70,7 +73,6 @@ async function salir() {
       <div class="dato"><span>Sesión válida hasta</span><strong>{{ formatearFechaHora(auth.expiraEn) }}</strong></div>
     </div>
 
-    <div class="titulo-seccion"><h2>Seguridad</h2></div>
     <CambiarPassword />
 
     <!-- Las notificaciones push solo son para el alumno. -->

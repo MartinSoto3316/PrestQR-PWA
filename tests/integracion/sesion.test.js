@@ -26,7 +26,7 @@ describe('inicio de sesión', () => {
 
     expect(llamadas[0].body).toEqual({ email: 'admin@uts.edu.mx', password: 'secreta123' })
     expect(llamadas[1].headers.Authorization).toBe('Bearer jwt-admin')
-    expect(w.findAll('.navegacion a').map((a) => a.text())).toEqual(['Inicio', 'Escanear', 'Equipos', 'Préstamos', 'Alumnos'])
+    expect(w.findAll('.navegacion a:not(.navegacion-usuario)').map((a) => a.text())).toEqual(['Inicio', 'Escanear', 'Equipos', 'Préstamos', 'Alumnos'])
   })
 
   it('el alumno entra a sus préstamos y no ve Escanear', async () => {
@@ -35,6 +35,15 @@ describe('inicio de sesión', () => {
     await llenarLogin(w, 'alumno@uts.edu.mx', 'secreta123')
     await esperarRuta('mis-prestamos')
     expect(w.get('.navegacion').text()).not.toContain('Escanear')
+  })
+
+  it('el menú muestra con qué usuario se está conectado y lleva a su perfil', async () => {
+    simularApi({ 'GET /estadisticas': {} })
+    const w = await abrirApp('/dashboard', 'admin')
+    const usuario = w.get('.navegacion .navegacion-usuario')
+    expect(usuario.text()).toContain('Encargado')
+    expect(usuario.findAll('small').map((s) => s.text())).toEqual(['Administrador', 'admin@uts.edu.mx'])
+    expect(usuario.attributes('href')).toBe('#/perfil')
   })
 
   it('con contraseña incorrecta muestra el mensaje de la API y se queda en el login', async () => {

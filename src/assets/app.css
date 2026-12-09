@@ -1210,3 +1210,94 @@ button.fila:disabled{
         max-width: min(100%, 60vh);
     }
 }
+
+/* ---------- Devoluciones guardadas sin conexión (D-A6) ---------- */
+.avisos-sincronizacion{
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px 0;
+}
+.aviso-pendientes,
+.aviso-rechazo{
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+.aviso-pendientes{
+    color: var(--naranja);
+    background-color: var(--naranja-fondo);
+}
+.aviso-rechazo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--rojo);
+    background-color: var(--rojo-fondo);
+}
+.aviso-rechazo .boton-transparente{
+    flex-shrink: 0;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--rojo);
+}
+.etiqueta.por-enviar{
+    color: var(--naranja);
+    background-color: var(--naranja-fondo);
+}
+@media (min-width: 1024px){
+    .avisos-sincronizacion{
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px 40px 0;
+    }
+}
+
+/* ---------- Detalle del equipo en dos columnas ----------
+   En celular y tablet los dos bloques van uno debajo del otro, igual que antes.
+   En computadora, la columna izquierda lleva la foto y el QR
+   y la derecha los datos y las acciones con un ancho cómodo de leer. */
+.pantalla-equipo .detalle-principal{
+    margin-top: 16px;
+}
+@media (min-width: 1024px){
+    .detalle-dos-columnas{
+        display: grid;
+        grid-template-columns: 340px minmax(0, 1fr);
+        gap: 32px;
+        align-items: start;
+    }
+    .pantalla-equipo .detalle-principal{
+        margin-top: 0;
+    }
+    .detalle-principal > .titulo-seccion:first-child{
+        margin-top: 0;
+    }
+
+    /* Detalle del equipo: foto y QR a lo ancho de su columna */
+    .pantalla-equipo .detalle-lateral .acciones{
+        margin-top: 0;
+    }
+    .pantalla-equipo .detalle-lateral .qr-tarjeta{
+        margin-bottom: 12px;
+    }
+    /* Nombre, modelo y estado como tres tarjetas: etiqueta arriba, valor abajo */
+    .pantalla-equipo .detalle-principal .datos{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .pantalla-equipo .detalle-principal .dato{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .pantalla-equipo .detalle-principal .dato strong{
+        text-align: left;
+        font-size: 17px;
+    }
+    .pantalla-equipo .detalle-principal .acciones{
+        max-width: 420px;
+        margin-top: 16px;
+    }
+    .pantalla-equipo .detalle-principal .lista{
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

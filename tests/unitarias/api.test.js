@@ -52,24 +52,49 @@ describe('errores', () => {
   it.each([
     ['detail', { title: 'Conflicto', detail: 'El equipo ya está prestado.' }, 'El equipo ya está prestado.'],
     ['el primer error de validación', { title: 'Inválido', errors: { Nombre: ['El nombre es obligatorio.'] } }, 'El nombre es obligatorio.'],
-    ['title', { title: 'No encontrado' }, 'No encontrado'],
-    ['el código si no hay mensaje', {}, 'Error 409'],
   ])('el mensaje sale de %s', async (_, cuerpo, mensaje) => {
     vi.stubGlobal('fetch', responder(409, cuerpo))
     await expect(api('/x')).rejects.toMatchObject({ message: mensaje, status: 409 })
   })
 
-  it('soporta respuestas que no son JSON', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<html>', { status: 502 })))
-    await expect(api('/x')).rejects.toMatchObject({ message: 'La API respondió 502', status: 502 })
+  // Sin detail ni errores de validación no se muestra el title (ASP.NET lo manda en inglés)
+  // ni el código HTTP: se usa un mensaje genérico entendible según el status.
+  it.each([
+    ['solo title', 409, { title: 'Conflict' }, 'No se pudo completar la acción. Intenta de nuevo.'],
+    ['cuerpo vacío', 404, {}, 'Esta sección no está disponible por ahora. Intenta más tarde.'],
+    ['403', 403, {}, 'No tienes permiso para ver esta información.'],
+    ['500', 500, {}, 'Hubo un error en el sistema. Intenta de nuevo en unos minutos.'],
+  ])('mensaje genérico: %s', async (_, status, cuerpo, mensaje) => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.stubGlobal('fetch', responder(status, cuerpo))
+    await expect(api('/x')).rejects.toMatchObject({ message: mensaje, status })
   })
 
-  it('sin red lanza ApiError con status 0', async () => {
+  it('soporta respuestas que no son JSON', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<html>', { status: 502 })))
+    await expect(api('/x')).rejects.toMatchObject({
+      message: 'Hubo un error en el sistema. Intenta de nuevo en unos minutos.',
+      status: 502,
+    })
+  })
+
+  it('si no hay respuesta lanza ApiError con status 0 y un mensaje sin términos técnicos', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
     const error = await api('/x').catch((e) => e)
     expect(error).toBeInstanceOf(ApiError)
     expect(error.status).toBe(0)
-    expect(error.message).toContain('No se pudo conectar')
+    expect(error.message).toBe('No se pudo conectar con PrestQR. Revisa tu internet e intenta de nuevo en un momento.')
+    expect(error.message).not.toMatch(/API|servidor/)
+  })
+
+  it('sin internet explica que esa información no está guardada en el celular', async () => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
+    const error = await api('/x').catch((e) => e)
+    expect(error.status).toBe(0)
+    expect(error.message).toContain('Sin conexión a internet')
+    expect(error.message).toContain('no está guardada en el celular')
   })
 })
 

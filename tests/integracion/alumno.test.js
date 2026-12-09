@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { abrirApp, boton, error, esperarRuta, simularApi } from './ayudas'
+import { abrirApp, boton, error, esperar, esperarRuta, simularApi } from './ayudas'
 
 const prestamo = (id, nombre, fechaLimite, extra = {}) => ({
   id, equipoId: id, equipoNombre: nombre, equipoCodigoQr: `EQ-00${id}`, estado: 'activo',
@@ -43,6 +43,64 @@ describe('mis préstamos', () => {
     await w.get('.mp-buscador input').setValue('eq-001')
     expect(titulos(w)).toEqual(['Laptop'])
   })
+
+  it('el historial dice si se devolvió a tiempo y al abrirlo muestra las fechas', async () => {
+    simularApi({
+      ...API,
+      'GET /mis-prestamos?estado=completado': [
+        prestamo(4, 'Proyector', '2026-11-20', { estado: 'completado', fechaDevolucion: '2026-11-19T18:00:00Z' }),
+        // 06:00 UTC del 23 son las 23:00 del 22 en Hermosillo: 2 días después del límite.
+        prestamo(5, 'Tripié', '2026-11-20', { estado: 'completado', fechaDevolucion: '2026-11-23T06:00:00Z', observaciones: 'Sin funda' }),
+      ],
+    })
+    const w = await abrirApp('/mis-prestamos', 'alumno')
+    expect(w.findAll('.mp-fila .mp-fila-detalle').map((d) => d.text())).toEqual([
+      'Devuelto el 19/11/2026 · A tiempo',
+      'Devuelto el 22/11/2026 · Con 2 días de retraso',
+    ])
+
+    const tripie = w.findAll('.mp-fila-cabecera')[1]
+    expect(tripie.attributes('aria-expanded')).toBe('false')
+    await tripie.trigger('click')
+    expect(tripie.attributes('aria-expanded')).toBe('true')
+    const detalles = w.get('#mp-historial-5').text()
+    expect(detalles).toContain('Prestado el:25/11/2026')
+    expect(detalles).toContain('Fecha límite:20/11/2026')
+    expect(detalles).toContain('Devuelto el:22/11/2026')
+    expect(detalles).toContain('Observaciones:Sin funda')
+  })
+})
+
+describe('equipos (catálogo)', () => {
+  const API = {
+    'GET /notificaciones': [],
+    'GET /catalogo': [
+      { id: 1, nombre: 'Laptop Dell', modelo: 'Latitude 5420', estado: 'disponible', fotoActualizadaEn: null },
+      { id: 2, nombre: 'Cámara Canon', modelo: null, estado: 'prestado', fotoActualizadaEn: null },
+    ],
+  }
+  const nombres = (w) => w.findAll('.lista .fila strong').map((s) => s.text())
+
+  it('cuenta y filtra disponibles y prestados', async () => {
+    simularApi(API)
+    const w = await abrirApp('/catalogo', 'alumno')
+    expect(nombres(w)).toEqual(['Laptop Dell', 'Cámara Canon'])
+    await boton(w, 'Prestados (1)').trigger('click')
+    expect(nombres(w)).toEqual(['Cámara Canon'])
+    await boton(w, 'Disponibles (1)').trigger('click')
+    expect(nombres(w)).toEqual(['Laptop Dell'])
+  })
+
+  it('al tocar un equipo abre su ficha', async () => {
+    simularApi(API)
+    const w = await abrirApp('/catalogo', 'alumno')
+    await w.findAll('.lista .fila')[1].trigger('click')
+    await esperar()
+    const ficha = w.get('.ficha')
+    expect(ficha.text()).toContain('Cámara Canon')
+    expect(ficha.text()).toContain('Sin modelo registrado')
+    expect(ficha.text()).toContain('prestado en este momento')
+  })
 })
 
 it('las notificaciones nuevas aparecen en el globo y se marcan como leídas al abrirlas', async () => {
@@ -60,7 +118,7 @@ it('las notificaciones nuevas aparecen en el globo y se marcan como leídas al a
   expect(globo().text()).toBe('1')
   expect(llamadas.some((l) => l.clave.startsWith('PATCH'))).toBe(false)
 
-  await w.findAll('.navegacion a')[1].trigger('click')
+  await w.findAll('.navegacion a').find((a) => a.text().includes('Notificaciones')).trigger('click')
   await esperarRuta('notificaciones')
   expect(llamadas.at(-1).clave).toBe('PATCH /notificaciones/leidas')
   expect(w.findAll('.notificacion.nueva')).toHaveLength(1)

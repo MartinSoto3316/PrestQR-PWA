@@ -45,7 +45,7 @@ Es el flujo central de PrestQR y la razón de que sea una app móvil: usa la cá
 - La app **no decide** si se puede prestar o devolver: muestra solo la acción que indica `accionPermitida`. La validación final la hace la API (R1–R8).
 - La **fecha del préstamo no se pide**: la pone el servidor (R6).
 - El selector de fecha límite **no permite días anteriores a hoy en Hermosillo** (R5). Si la API rechaza la fecha, se muestra su mensaje.
-- **Sin conexión**, los botones de confirmar se desactivan (D-A6).
+- **Sin conexión**, "Registrar préstamo" se desactiva; "Confirmar devolución" guarda la devolución en el celular y se envía al volver la red (D-A6).
 - La **cámara se apaga** al salir de la pantalla o al detectar un código.
 
 ## 5. Criterios de aceptación
@@ -93,7 +93,7 @@ Métodos: **📱 Celular**, **🖥️ DevTools** (Chrome, modo dispositivo), **�
 ### E. Conectividad
 | ID | Criterio | Método |
 |---|---|---|
-| CA-22 | En modo avión, se ve el aviso "Sin conexión" y "Registrar préstamo" y "Confirmar devolución" están desactivados. | 📱 |
+| CA-22 | En modo avión, se ve el aviso "Sin conexión", "Registrar préstamo" está desactivado y "Confirmar devolución" guarda la devolución para enviarla al volver la red, con la hora en que se confirmó. | 📱 |
 | CA-23 | Con red **"Slow 4G"** el flujo completo funciona y siempre hay indicador de carga. | 🖥️ |
 
 ### F. Instalación y compatibilidad

@@ -92,7 +92,7 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 - **Pantalla pequeña y uso con una mano:** acciones principales al alcance del pulgar y áreas táctiles de al menos 44 × 44 px.
 
 ### Del proyecto
-- **Sin escrituras offline:** préstamos y devoluciones requieren conexión. Sin red solo se consultan datos ya vistos.
+- **Única escritura offline: la devolución.** Sin red se guarda en el celular con la hora real y se envía al volver la conexión. Los préstamos siguen requiriendo conexión (podrían romper R1). Sin red también se consultan los datos ya vistos.
 - **Render gratis:** la API se apaga tras 15 min sin tráfico; la primera petición tarda cerca de un minuto.
 - **Equipo de tres personas y tiempo limitado:** se prioriza el flujo central (escanear → prestar → devolver).
 
@@ -105,7 +105,7 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 - Gestión de equipos y alumnos; QR imprimible de cada equipo.
 - Consultas: activos, vencidos e historial; "Mis préstamos" del alumno.
 - Notificaciones push: préstamo registrado, recordatorio un día antes, vencido, devolución registrada.
-- App instalable, responsive, con caché offline de solo lectura.
+- App instalable, responsive, con caché offline de consulta y devoluciones sin conexión.
 - Dashboard con estadísticas (opcional).
 
 ### Fuera del alcance
@@ -126,7 +126,7 @@ La app (PWA) consume una API REST, y solo la API accede a la base de datos.
 | D-A3 | Diseño **mobile-first** con barra de navegación inferior por rol. | Uso con una mano; las secciones principales quedan al alcance del pulgar. |
 | D-A4 | Enrutamiento por hash (`/#/ruta`). | Funciona en cualquier hosting estático y al abrir la app instalada. |
 | D-A5 | Sesión (JWT) guardada en `localStorage`. | La sesión sobrevive al cerrar la app; el token vence a las 480 min. |
-| D-A6 | Caché `NetworkFirst` solo para GET; se borra al cerrar sesión. Sin escrituras offline. | Consultar con mala señal sin arriesgar la regla R1 ni mostrar datos de otro usuario. |
+| D-A6 | Caché `NetworkFirst` solo para GET; se borra al cerrar sesión. La única escritura offline es la **devolución**: se guarda en `localStorage` (`useDevolucionesPendientes.js`) con la hora del celular y se envía con `{ fechaDevolucion }` al volver la red. La API acota esa hora entre la fecha del préstamo y `now()`. Un 409 al sincronizar ("ya fue devuelto") cuenta como enviada; 400/404 quedan a la vista del administrador. Para encontrar el préstamo sin red, Escanear guarda una copia de los préstamos activos (se borra al cerrar sesión; la cola no). | Quien devuelve tiene el equipo en la mano, así que la devolución casi nunca es rechazada y repetirla no cambia el resultado. Prestar offline sí podría romper R1, por eso sigue requiriendo red. |
 | D-A7 | Las reglas viven en la API; la app solo muestra `accionPermitida`. | Nadie puede saltarse las reglas manipulando la app. |
 | D-A8 | El QR contiene solo el código del equipo. | Los datos se mantienen actualizados en la API. |
 | D-A9 | API en ASP.NET Core (.NET 10) + Dapper + funciones SQL transaccionales. | Operación atómica que resiste peticiones simultáneas desde dos celulares. |

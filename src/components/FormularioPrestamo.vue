@@ -4,6 +4,7 @@
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { api } from '@/services/api'
 import { useConexion } from '@/composables/useConexion'
+import { agregarPrestamoActivo } from '@/composables/useDevolucionesPendientes'
 import { useToast } from '@/composables/useToast'
 import { hoyHermosillo, sumarDias } from '@/utils/fechas'
 import AvatarFoto from './AvatarFoto.vue'
@@ -69,7 +70,7 @@ async function registrar() {
   enviando.value = true
   error.value = ''
   try {
-    await api('/prestamos', {
+    const prestamo = await api('/prestamos', {
       method: 'POST',
       body: {
         equipoId: props.equipo.id,
@@ -78,6 +79,8 @@ async function registrar() {
         observaciones: observaciones.value.trim() || null,
       },
     })
+    // Se guarda en el celular por si el equipo se devuelve después sin conexión.
+    agregarPrestamoActivo(prestamo)
     mostrarToast('Préstamo registrado')
     emit('registrado')
   } catch (e) {
